@@ -185,7 +185,7 @@ section[aria-label="Provider review assurance"] .public-media--scrim { height: 3
 .public-section--band .public-process p { color: rgb(255 255 255 / 88%); }
 .public-section--band .public-process--numerals > li::before { -webkit-text-stroke: 1.5px rgb(255 255 255 / 70%); }
 .public-section--band .public-grid article h2 { font-size: var(--font-size-2xl); letter-spacing: var(--tracking-tight); line-height: 1.08; }
-.public-section--band .public-grid article p { color: rgb(255 255 255 / 88%); font-size: var(--font-size-lg); }
+.public-section--band .public-grid article p:not(.public-eyebrow) { color: rgb(255 255 255 / 88%); font-size: var(--font-size-lg); }
 /* Closing CTA — no new class ships (EXPORT-RECEIPT #4): the mint card is
    dropped and the section carries the treatment, hooked on the id the page
    already renders. */
@@ -349,3 +349,140 @@ div:has(> #final-cta-title) > p:last-child {
   .public-media--pricing { height: 240px; }
   .public-media--paired { height: 230px; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Fidelity pass — the exact public type ramp, weights, and colors as  */
+/* the reference renders them (29a / 30a-30g). Values are read off the */
+/* rendered frames, not re-derived. This block loads last and wins.    */
+/* ------------------------------------------------------------------ */
+/* Eyebrows: 13px / 600 / muted / .1em uppercase everywhere. The
+   .public-section__header p rule used to out-specify the class and
+   inflate them to 19px. */
+.public-eyebrow,
+.public-section__header .public-eyebrow,
+.public-hero .public-eyebrow {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--line-height-base);
+  text-transform: uppercase;
+}
+.public-card .public-eyebrow,
+.public-section--band .public-grid article .public-eyebrow {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wide);
+}
+.public-section--band .public-eyebrow,
+.public-section--band .public-grid article .public-eyebrow,
+.public-section--band .public-section__header .public-eyebrow { color: rgb(255 255 255 / 72%); }
+
+/* Section headers: 62/600 tight h2, 21px muted lede. */
+.public-section__header h2 {
+  color: var(--color-text);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.public-section--band .public-section__header h2 { color: var(--color-text-inverse); }
+.public-section__header p:not(.public-eyebrow),
+.public-lede,
+.public-hero__content > p:not(.public-eyebrow) {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lede);
+}
+.public-hero__content > p:not(.public-eyebrow) { max-width: 54ch; }
+.public-section--band .public-section__header p:not(.public-eyebrow) { color: rgb(255 255 255 / 88%); }
+
+/* Card-scale titles: 30/600 snug; 17px body; 17/600 accent links. */
+.public-card h2,
+.public-card h3,
+.public-process li h3,
+.public-faq-group .accordion__trigger {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.15;
+}
+.public-note h2,
+.public-note h3,
+.public-pricing-item h2,
+.public-pricing-item h3 {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
+  line-height: 1.15;
+}
+.public-section--band .public-process li h3 { color: var(--color-text-inverse); }
+.public-card p:not(.public-eyebrow),
+.public-process li p,
+.public-pricing-item div p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+.public-note p { color: var(--color-text); font-size: var(--font-size-md); }
+.public-card__link { font-size: var(--font-size-md); }
+.public-faq-group h2 {
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Accordion triggers render at the card-title size on public surfaces. */
+.accordion__trigger { color: var(--color-text); font-size: var(--font-size-xl); letter-spacing: var(--tracking-snug); }
+.accordion__panel p { color: var(--color-text-muted); font-size: var(--font-size-md); }
+
+/* Public button scale: md is 16, lg is 18 on a 52px control. The app
+   surfaces keep the 14px ramp. */
+.public-page .button--md,
+.public-nav .button--md,
+.public-footer .button--md { font-size: var(--font-size-sm); }
+.public-page .button--lg,
+.public-nav .button--lg { font-size: 1.125rem; min-height: 52px; padding: 0 24px; }
+
+/* The pasted delta names --color-surface-mint for the footer wordmark
+   accent, but the rendered reference paints it the brand accent #0FA6C0
+   (29a/30a-g footers). The reference wins on appearance. */
+.public-footer__wordmark span:last-child span:last-child { color: var(--color-primary); }
+
+/* Nav secondary action: white chip, accent label, card shadow. */
+.public-nav__actions .button--secondary {
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+  color: var(--color-primary);
+}
+
+/* 404 routing card (30g): 62/600 h1, 21px muted lede on a 56ch measure. */
+.public-not-found h1 {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  margin: 0;
+}
+.public-not-found .public-card > p { color: var(--color-text-muted); font-size: var(--font-size-lede); margin: 0; max-width: 56ch; }
+
+/* Homepage pricing rows (29a): white tiles, 17/600 ink label, 17 muted
+   value, info-tinted safeguard note. */
+.public-price-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.public-price-row {
+  align-items: baseline;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+.public-price-row > span:first-child { color: var(--color-text); font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.public-price-row > span:last-child { color: var(--color-text-muted); font-size: var(--font-size-md); text-align: right; }

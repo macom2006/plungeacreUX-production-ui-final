@@ -3,6 +3,7 @@ import {
   careProcessSteps,
   faqItems,
   marketplaceHighlights,
+  pricingItems,
   publicCtas,
   serviceCategories,
 } from "../../lib/publicContent";
@@ -45,15 +46,15 @@ export function HomePage() {
           <>
             <span>
               <strong>$65</strong>
-              <span>Flat open-practice first visit</span>
+              <span>flat open-practice first visit</span>
             </span>
             <span>
               <strong>No charge</strong>
-              <span>Until provider review</span>
+              <span>until provider review</span>
             </span>
             <span>
               <strong>Licensed</strong>
-              <span>Providers in your state</span>
+              <span>providers in your state</span>
             </span>
           </>
         )}
@@ -124,7 +125,7 @@ export function HomePage() {
           <SectionHeader
             eyebrow="How It Works"
             id="process-title"
-            lede="Share your care needs, receive provider review, and follow clear next steps. Submitting a request does not guarantee approval, treatment, or a prescription."
+            lede="Share your care needs, receive provider review, and follow clear next steps."
             title="A Trustworthy Path from Request to Review"
           />
           <ol className="public-process public-process--numerals">
@@ -163,23 +164,35 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 29a: pricingItems verbatim as white rows beside a paired photo;
+          the Laboratory Safeguard note keeps its exact string. */}
       <section className="public-section" aria-labelledby="pricing-preview-title">
-        <div className="public-container public-grid public-grid--two">
-          <div>
-            <SectionHeader
-              eyebrow="Pricing"
-              id="pricing-preview-title"
-              lede="Applicable charges are shown before payment. Laboratory requests preserve the required pre-review safeguard."
-              title="Pricing Clarity Before Applicable Payment Steps"
-            />
-            <LinkButton href={publicRoutes.pricing}>{publicCtas.seePricing.label}</LinkButton>
-          </div>
-          <div className="public-note" aria-labelledby="lab-note-title">
-            <h3 id="lab-note-title">Laboratory Safeguard</h3>
-            <p>No charge until provider review.</p>
-          </div>
-          <div aria-hidden="true" className="public-media public-media--pricing">
-            <span className="public-media__caption">Paired photo — patient reviewing costs before payment</span>
+        <div className="public-container">
+          <SectionHeader
+            eyebrow="Pricing"
+            id="pricing-preview-title"
+            lede="Applicable charges are shown before payment. Laboratory requests preserve the required pre-review safeguard."
+            title="Pricing Clarity Before Applicable Payment Steps"
+          />
+          <div className="public-media-split">
+            <div className="public-price-list">
+              {pricingItems.map((item) => (
+                <div className="public-price-row" key={item.label}>
+                  <span>{item.label}</span>
+                  <span>{item.value}</span>
+                </div>
+              ))}
+              <div className="public-note public-note--info" aria-labelledby="lab-note-title">
+                <h3 id="lab-note-title">Laboratory Safeguard</h3>
+                <p>No charge until provider review.</p>
+              </div>
+              <div className="public-actions">
+                <LinkButton href={publicRoutes.pricing}>{publicCtas.seePricing.label}</LinkButton>
+              </div>
+            </div>
+            <div aria-hidden="true" className="public-media public-media--pricing">
+              <span className="public-media__caption">Paired photo — patient reviewing costs before payment</span>
+            </div>
           </div>
         </div>
       </section>

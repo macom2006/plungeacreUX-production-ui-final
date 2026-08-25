@@ -22,8 +22,9 @@
   display: inline-flex;
   font-family: var(--font-heading);
   font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   gap: var(--space-2);
+  letter-spacing: var(--tracking-tight);
   min-height: 44px;
   text-decoration: none;
 }
@@ -42,7 +43,7 @@
 }
 
 .public-nav__wordmark span:last-child {
-  color: var(--color-success);
+  color: var(--color-primary);
 }
 
 .public-nav__links {

@@ -225,4 +225,4 @@ export const faqItems: FaqItem[] = [
 ];
 
 export const footerDescription =
-  "A simple online starting point for patients and a provider-led marketplace for modern care.";
+  "The modern telehealth marketplace for care requests, prescriptions, and labs.";
