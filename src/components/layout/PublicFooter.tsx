@@ -16,6 +16,11 @@ export function PublicFooter() {
             </span>
           </a>
           <p>{footerDescription}</p>
+          <p className="public-footer__hipaa">Secure &amp; HIPAA compliant</p>
+          <p className="public-footer__contact">
+            <a href="mailto:support@plungecare.com">support@plungecare.com</a>
+            <span>(833) 555-PLUNGE</span>
+          </p>
         </div>
         <div className="public-footer__groups">
           {footerGroups.map((group) => (

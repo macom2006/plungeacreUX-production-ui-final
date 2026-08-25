@@ -46,9 +46,12 @@ export function PublicNav({ currentPathname = window.location.pathname }: Public
       </nav>
       <div className="public-nav__actions">
         <LinkButton href={temporaryRoutes.signIn} variant="ghost">
-          Sign in
+          Sign In
         </LinkButton>
-        <LinkButton href={temporaryRoutes.startCare}>Start care</LinkButton>
+        <LinkButton href="/for-providers" variant="secondary">
+          For Providers
+        </LinkButton>
+        <LinkButton href={temporaryRoutes.startCare}>Get Started</LinkButton>
       </div>
       <Drawer
         description="Navigation links for Plunge Care information and account access."
@@ -79,10 +82,10 @@ export function PublicNav({ currentPathname = window.location.pathname }: Public
         </nav>
         <div className="public-nav__drawer-actions">
           <LinkButton fullWidth href={temporaryRoutes.signIn} onClick={closeMobileMenu} variant="secondary">
-            Sign in
+            Sign In
           </LinkButton>
           <LinkButton fullWidth href={temporaryRoutes.startCare} onClick={closeMobileMenu}>
-            Start care
+            Get Started
           </LinkButton>
         </div>
       </Drawer>

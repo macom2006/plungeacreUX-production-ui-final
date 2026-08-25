@@ -119,3 +119,27 @@
     grid-template-columns: 1fr;
   }
 }
+
+.public-footer__hipaa {
+  color: var(--color-accent-soft);
+  font-size: var(--type-app-meta);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.public-footer__contact {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.public-footer__contact a {
+  color: var(--color-text-inverse);
+  text-decoration: none;
+}
+
+.public-footer__contact span {
+  color: var(--color-accent-soft);
+  font-size: var(--type-app-body);
+}
