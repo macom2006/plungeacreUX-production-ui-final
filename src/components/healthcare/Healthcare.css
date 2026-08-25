@@ -2,7 +2,7 @@
 .patient-context,
 .billing-summary {
   display: grid;
-  gap: var(--space-4);
+  gap: 14px;
 }
 
 .care-request-card h3,
@@ -22,21 +22,39 @@
 }
 
 .care-request-card__service {
-  color: var(--color-action);
-  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+  font-size: var(--type-app-micro);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
 }
 
 .care-request-card__meta {
   display: grid;
-  gap: var(--space-3);
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px 24px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.care-request-card__meta > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.care-request-card__meta dd {
+  color: var(--color-text);
+  font-size: var(--type-app-body);
+}
+
+.care-request-card__meta time {
+  font-family: var(--font-mono);
+  font-size: var(--type-app-meta);
 }
 
 .care-request-card__meta dt,
 .billing-summary dt {
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--type-app-micro);
   font-weight: var(--font-weight-semibold);
 }
 
@@ -80,13 +98,13 @@
 }
 
 .care-timeline__step--complete .care-timeline__marker {
-  background: var(--color-success);
-  border-color: var(--color-success);
+  background: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .care-timeline__step--current .care-timeline__marker {
-  background: var(--color-info);
-  border-color: var(--color-info);
+  background: var(--color-surface);
+  border-color: var(--color-warning);
 }
 
 .care-timeline__step--failed .care-timeline__marker {

@@ -87,10 +87,10 @@
 
 .public-hero h1 {
   color: var(--color-brand-navy);
-  font-family: var(--font-heading);
-  font-size: 3.75rem;
-  font-weight: var(--font-weight-extrabold);
+  font-size: clamp(2.875rem, 6vw, var(--type-public-h1-secondary));
+  letter-spacing: var(--tracking-display);
   line-height: 1.05;
+  margin: 0;
 }
 
 .public-hero p {

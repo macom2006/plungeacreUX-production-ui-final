@@ -1,0 +1,430 @@
+/* Provider portal — design canvases 19a/20a/22a. App ramp throughout. */
+
+.provider-page {
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+
+.provider-page__header {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: space-between;
+}
+
+.provider-page__header-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.provider-page__eyebrow {
+  color: var(--color-action);
+  font-size: var(--type-app-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.provider-page__header h2 {
+  color: var(--color-text);
+  font-size: var(--type-app-page-title);
+  letter-spacing: var(--tracking-display);
+  margin: 0;
+}
+
+.provider-page__header-copy > p {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-body);
+  margin: 0;
+  max-width: 64ch;
+}
+
+/* Gate chips */
+.provider-gates {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.provider-gates__chip {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  display: inline-flex;
+  font-size: var(--type-app-body);
+  font-weight: var(--font-weight-semibold);
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.provider-gates__chip svg {
+  color: var(--color-success);
+}
+
+.provider-gates__meta {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+}
+
+.provider-gates__meta a {
+  color: var(--color-action);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: none;
+}
+
+/* Metric tiles */
+.provider-metrics {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.provider-metric {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  text-decoration: none;
+}
+
+.provider-metric:hover {
+  outline: 1px solid var(--color-primary);
+}
+
+.provider-metric__top {
+  align-items: center;
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+}
+
+.provider-metric__label {
+  align-items: center;
+  color: var(--color-text);
+  display: inline-flex;
+  font-size: var(--type-app-body);
+  font-weight: var(--font-weight-semibold);
+  gap: 10px;
+}
+
+.provider-metric__label svg {
+  color: var(--color-action);
+}
+
+.provider-metric__chevron {
+  color: var(--color-text-subtle);
+}
+
+.provider-metric strong {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--type-app-metric);
+  font-weight: var(--font-weight-semibold);
+}
+
+.provider-metric span:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+}
+
+/* Dashboard two-column band */
+.provider-dashboard__grid {
+  align-items: start;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 2fr minmax(0, 1fr);
+}
+
+.provider-dashboard__column {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* DoseSpot inbox rows */
+.dosespot-inbox__row {
+  align-items: center;
+  background: var(--color-page);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr) auto auto;
+  min-height: 56px;
+  padding: 10px 14px;
+}
+
+.dosespot-inbox__row strong {
+  color: var(--color-text);
+  font-size: var(--type-app-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dosespot-inbox__row span {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-body);
+}
+
+.dosespot-inbox__age {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.dosespot-inbox__note {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+  margin: 0;
+}
+
+/* Activity feed */
+.provider-activity__row {
+  align-items: baseline;
+  border-bottom: 1px solid var(--color-divider-soft);
+  display: grid;
+  gap: 14px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 12px 0;
+}
+
+.provider-activity__row:last-child {
+  border-bottom: 0;
+}
+
+.provider-activity__time {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--type-app-meta);
+}
+
+.provider-activity__row strong {
+  color: var(--color-text);
+  display: block;
+  font-size: var(--type-app-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.provider-activity__row p {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+  margin: 2px 0 0;
+}
+
+/* Quick actions */
+.provider-quick-actions {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.provider-quick-actions a {
+  background: var(--color-page);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  display: flex;
+  flex-direction: column;
+  font-size: var(--type-app-body);
+  font-weight: var(--font-weight-semibold);
+  gap: 10px;
+  min-height: 92px;
+  padding: 14px;
+  text-decoration: none;
+}
+
+.provider-quick-actions a:hover {
+  background: var(--color-accent-tint);
+  color: var(--color-primary);
+}
+
+.provider-quick-actions a svg {
+  color: var(--color-action);
+}
+
+.provider-quick-actions__wide {
+  grid-column: 1 / -1;
+}
+
+.provider-quick-actions__soon {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+/* Message list */
+.provider-message-row {
+  align-items: center;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 10px 0;
+}
+
+.provider-message-row + .provider-message-row {
+  border-top: 1px solid var(--color-divider-soft);
+}
+
+.provider-message-row__avatar {
+  align-items: center;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+  color: var(--color-info);
+  display: inline-flex;
+  font-size: var(--type-app-meta);
+  font-weight: var(--font-weight-semibold);
+  height: 38px;
+  justify-content: center;
+  width: 38px;
+}
+
+.provider-message-row strong {
+  color: var(--color-text);
+  display: block;
+  font-size: var(--type-app-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.provider-message-row p {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+  margin: 2px 0 0;
+}
+
+.provider-message-row__age {
+  color: var(--color-text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: var(--type-app-meta);
+  gap: 6px;
+}
+
+.provider-message-row__dot {
+  background: var(--color-primary);
+  border-radius: var(--radius-pill);
+  height: 8px;
+  width: 8px;
+}
+
+/* Roster health */
+.roster-health__row {
+  border-bottom: 1px solid var(--color-divider-soft);
+  display: flex;
+  font-size: var(--type-app-body);
+  justify-content: space-between;
+  padding: 10px 0;
+}
+
+.roster-health__row dt {
+  color: var(--color-text-muted);
+}
+
+.roster-health__row dd {
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  margin: 0;
+}
+
+.roster-health__callout {
+  background: var(--color-warning-soft);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 14px;
+}
+
+.roster-health__callout strong {
+  color: var(--color-warning);
+  font-size: var(--type-app-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.roster-health__callout p {
+  color: var(--color-text);
+  font-size: var(--type-app-meta);
+  margin: 0;
+}
+
+/* Request detail */
+.provider-detail__grid {
+  align-items: start;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 2fr minmax(0, 1fr);
+}
+
+.provider-detail__column {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.provider-detail__patient {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+.provider-detail__patient-avatar {
+  align-items: center;
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+  color: var(--color-info);
+  display: inline-flex;
+  font-weight: var(--font-weight-semibold);
+  height: 44px;
+  justify-content: center;
+  width: 44px;
+}
+
+.provider-detail__decision {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.provider-detail__note {
+  background: var(--color-page);
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+  padding: 12px 14px;
+}
+
+@media (max-width: 1024px) {
+  .provider-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .provider-dashboard__grid,
+  .provider-detail__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .provider-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dosespot-inbox__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+}

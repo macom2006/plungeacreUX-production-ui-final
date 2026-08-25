@@ -1,7 +1,7 @@
 .button {
   align-items: center;
   border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-pill);
   cursor: pointer;
   display: inline-flex;
   font-family: var(--font-body);
@@ -29,18 +29,18 @@
 }
 
 .button--sm {
-  font-size: var(--font-size-sm);
-  padding: var(--space-2) var(--space-3);
+  font-size: var(--type-app-body);
+  padding: 0 var(--space-4);
 }
 
 .button--md {
-  font-size: var(--font-size-md);
-  padding: var(--space-3) var(--space-5);
+  font-size: var(--type-app-body);
+  padding: 0 20px;
 }
 
 .button--lg {
-  font-size: var(--font-size-lg);
-  padding: var(--space-4) var(--space-6);
+  font-size: var(--type-public-secondary);
+  padding: 0 var(--space-6);
 }
 
 .button--icon {
@@ -63,12 +63,14 @@
 
 .button--secondary {
   background: var(--color-surface);
-  border-color: var(--color-border-strong);
-  color: var(--color-primary);
+  border-color: var(--color-border);
+  color: var(--color-text);
+  padding-inline: 18px;
 }
 
 .button--secondary:hover:not(:disabled) {
-  background: var(--color-surface-soft);
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .button--outline {

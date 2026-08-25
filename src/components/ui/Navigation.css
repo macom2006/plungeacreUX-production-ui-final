@@ -83,7 +83,7 @@
 .pagination__summary,
 .pagination__page-size {
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--type-app-meta);
 }
 
 .progress-steps {

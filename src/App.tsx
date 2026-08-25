@@ -3,6 +3,8 @@ import { applyRouteMetadata } from "./lib/documentMeta";
 import {
   developmentRoutes,
   getRouteMetadata,
+  isAdminPortalPath,
+  isProviderPortalPath,
   isPatientPortalPath,
   publicRoutes,
   temporaryRoutes,
@@ -10,6 +12,8 @@ import {
 import { ComponentShowcase } from "./pages/ComponentShowcase";
 import { FoundationPreview } from "./pages/FoundationPreview";
 import { PatientPortalRouter } from "./pages/patient/PatientPortalRouter";
+import { ProviderPortalRouter } from "./pages/provider/ProviderPortalRouter";
+import { AdminPortalRouter } from "./pages/admin/AdminPortalRouter";
 import { PortalPreview } from "./pages/PortalPreview";
 import {
   FaqPage,
@@ -63,6 +67,14 @@ export default function App() {
 
   if (pathname === developmentRoutes.foundationPortal) {
     return <PortalPreview />;
+  }
+
+  if (isProviderPortalPath(pathname)) {
+    return <ProviderPortalRouter pathname={pathname} />;
+  }
+
+  if (isAdminPortalPath(pathname)) {
+    return <AdminPortalRouter pathname={pathname} />;
   }
 
   if (isPatientPortalPath(pathname)) {
