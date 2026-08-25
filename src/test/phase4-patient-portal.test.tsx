@@ -96,9 +96,12 @@ describe("patient dashboard", () => {
     const { container } = renderRoute(patientRoutes.overview);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    // The design pins a second Start Care CTA in the sidebar footer (canvas 21a),
-    // so the route legitimately carries more than one link with this name.
-    for (const startCare of screen.getAllByRole("link", { name: "Start Care" })) {
+    // The design pins a second Start Care CTA in the sidebar footer (canvas 21a):
+    // exactly two on the patient shell — the header CTA and the pinned sidebar
+    // action. The count stays asserted so a stray third instance fails.
+    const startCareLinks = screen.getAllByRole("link", { name: "Start Care" });
+    expect(startCareLinks).toHaveLength(2);
+    for (const startCare of startCareLinks) {
       expect(startCare).toHaveAttribute("href", "/start-care");
     }
     expect(screen.getByRole("link", { name: "View Care Requests" })).toHaveAttribute(
