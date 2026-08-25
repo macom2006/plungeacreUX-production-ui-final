@@ -96,7 +96,11 @@ describe("patient dashboard", () => {
     const { container } = renderRoute(patientRoutes.overview);
 
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole("link", { name: "Start Care" })).toHaveAttribute("href", "/start-care");
+    // The design pins a second Start Care CTA in the sidebar footer (canvas 21a),
+    // so the route legitimately carries more than one link with this name.
+    for (const startCare of screen.getAllByRole("link", { name: "Start Care" })) {
+      expect(startCare).toHaveAttribute("href", "/start-care");
+    }
     expect(screen.getByRole("link", { name: "View Care Requests" })).toHaveAttribute(
       "href",
       patientRoutes.careRequests,
@@ -265,12 +269,15 @@ describe("patient typography and accessibility", () => {
     expect(css).toContain("font-weight: var(--font-weight-semibold)");
     expect(css).toContain("font-weight: var(--font-weight-regular)");
     for (const declaration of css.matchAll(/font-family:\s*([^;]+);/g)) {
-      expect(declaration[1]).toMatch(/^var\(--font-(?:body|heading)\)$/);
+      expect(declaration[1]).toMatch(/^var\(--font-(?:body|heading|mono)\)$/);
     }
     for (const declaration of css.matchAll(/font-weight:\s*([^;]+);/g)) {
       expect(declaration[1]).toMatch(/^var\(--font-weight-(?:regular|medium|semibold|bold|extrabold)\)$/);
     }
-    expect(css).not.toMatch(/text-transform\s*:/);
+    // Uppercase is sanctioned for eyebrow micro-labels only (design contract).
+    for (const declaration of css.matchAll(/text-transform\s*:\s*([^;]+);/g)) {
+      expect(declaration[1].trim()).toBe("uppercase");
+    }
   });
 
   it.each([

@@ -1,50 +1,102 @@
 :root {
-  --color-brand-navy: #051e4f;
-  --color-primary: #0b3a75;
-  --color-primary-hover: #082c59;
-  --color-action: #0f5da8;
-  --color-action-hover: #0b4c88;
+  /* ------------------------------------------------------------------ */
+  /* Palette — teal/slate design system (design handoff 2026-08).       */
+  /* Supersedes AGENTS.md §3 colour per product-owner decision recorded */
+  /* in the handoff README. Ink is the darkest value on the page —      */
+  /* nothing darker ships anywhere in this system.                      */
+  /* ------------------------------------------------------------------ */
 
-  --color-page: #f6f8fa;
-  --color-surface: #ffffff;
-  --color-surface-soft: #eef3f7;
-  --color-surface-mint: #e8f7f1;
-  --color-surface-raised: #ffffff;
-  --color-overlay: rgb(5 30 79 / 56%);
-  --color-border: #d9e1ea;
-  --color-border-strong: #aebdca;
-  --color-control: #ffffff;
-  --color-control-disabled: #eef3f7;
-
-  --color-success: #147a50;
-  --color-success-soft: #e8f7f1;
-  --color-warning: #a85f00;
-  --color-warning-soft: #fff4d8;
-  --color-danger: #b42318;
-  --color-danger-hover: #8f1d15;
-  --color-danger-soft: #fde8e7;
-  --color-info: #0f5da8;
-  --color-info-soft: #e8f2fd;
-  --color-teal: #087f8c;
-  --color-teal-soft: #dff6f7;
-  --color-neutral: #536170;
-  --color-neutral-soft: #eef3f7;
-
-  --color-text: #102033;
-  --color-text-muted: #536170;
-  --color-text-subtle: #6d7b88;
+  /* Ink & text */
+  --color-text: #274c63; /* ink — all headings and body text */
+  --color-text-muted: #52677a; /* secondary text, labels, metadata */
+  --color-text-subtle: #8da0ae; /* faint metadata; same value as placeholder */
   --color-text-inverse: #ffffff;
-  --color-focus: #0f5da8;
-  --color-placeholder: #7a8793;
+  --color-placeholder: #8da0ae;
 
-  --font-heading: Sora, Inter, system-ui, sans-serif;
+  /* Brand alias — kept so existing components re-token without edits.  */
+  /* Headings formerly navy are ink now. The wordmark is a PNG asset    */
+  /* and does not read this token.                                      */
+  --color-brand-navy: #274c63;
+
+  /* Accent (primary actions, links, active nav, focus) */
+  --color-primary: #0fa6c0;
+  --color-primary-hover: #0b8fa6;
+  --color-action: #0fa6c0;
+  --color-action-hover: #0b8fa6;
+  --color-accent-soft: #dff4f8; /* badge and hover fills */
+  --color-accent-tint: #e6f6fa; /* nav row hover */
+
+  /* Surfaces */
+  --color-page: #e7f0f2; /* ground — app background, inset rows */
+  --color-surface: #ffffff; /* card */
+  --color-surface-soft: #eaf1f4; /* inset rows, soft dividers */
+  --color-surface-mint: #dff4f8; /* legacy alias → accent-soft */
+  --color-surface-raised: #ffffff;
+  --color-band: #3c6883; /* mid-page solid band, white type */
+  --color-footer: #2c5570; /* public footer */
+  --color-scrim: rgb(69 117 146 / 32%); /* photo scrim, white type */
+  --color-overlay: rgb(39 76 99 / 56%); /* dialog/drawer backdrop (ink-based) */
+
+  /* Lines */
+  --color-border: #c9dce4; /* input borders */
+  --color-border-strong: #8da0ae;
+  --color-divider: #d7e4e9; /* rules and table borders */
+  --color-divider-soft: #eaf1f4;
+
+  /* Controls */
+  --color-control: #ffffff;
+  --color-control-disabled: #eaf1f4;
+
+  /* Status pairs (background = *-soft, foreground = base).             */
+  /* Payment required is always amber (warning), never red.             */
+  --color-success: #1e7a3c;
+  --color-success-soft: #e7f5ea;
+  --color-warning: #8a5a00;
+  --color-warning-soft: #fbf0dc;
+  --color-danger: #a83a20;
+  --color-danger-hover: #8c3119; /* derived: darkened step of danger */
+  --color-danger-soft: #fdeae3;
+  --color-info: #0b7f94;
+  --color-info-soft: #dff4f8;
+  --color-teal: #0b7f94; /* legacy alias → info */
+  --color-teal-soft: #dff4f8;
+  --color-neutral: #52677a;
+  --color-neutral-soft: #edf2f4;
+  --color-role: #6a4fcb; /* purple — roles */
+  --color-role-soft: #efe9fc;
+
+  /* Category tints (portal nav icons and chips) */
+  --tint-labs: var(--color-success);
+  --tint-labs-soft: var(--color-success-soft);
+  --tint-messages: var(--color-danger);
+  --tint-messages-soft: var(--color-danger-soft);
+  --tint-billing: var(--color-warning);
+  --tint-billing-soft: var(--color-warning-soft);
+  --tint-profile: var(--color-role);
+  --tint-profile-soft: var(--color-role-soft);
+
+  --color-focus: #0fa6c0;
+
+  /* ------------------------------------------------------------------ */
+  /* Typography — Outfit display / Inter body.                          */
+  /* Supersedes AGENTS.md §17 font families per the same decision.      */
+  /* Weights: Outfit 300/600/700 (700 only for outlined numerals);      */
+  /* Inter 400 body, 500 nav and labels, 600 emphasis, 700 loaded for   */
+  /* public display pairing.                                            */
+  /* ------------------------------------------------------------------ */
+  --font-heading: Outfit, Inter, system-ui, sans-serif;
   --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace; /* routes, IDs, times, money, clause numbers */
   --font-family-base: var(--font-body);
+  --font-weight-light: 300;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --font-weight-extrabold: 800;
+  --font-weight-extrabold: 700; /* legacy alias; 800 is not in this system */
+
+  /* Legacy size scale (kept for existing components; re-target per     */
+  /* phase using the ramps below). */
   --font-size-xs: 0.75rem;
   --font-size-sm: 0.875rem;
   --font-size-md: 1rem;
@@ -52,6 +104,40 @@
   --font-size-xl: 1.375rem;
   --font-size-2xl: 1.75rem;
   --font-size-3xl: 2.25rem;
+
+  /* App ramp — portals, admin, onboarding (desktop / 390) */
+  --type-app-page-title: 1.625rem; /* 26 → 22 at 390 */
+  --type-app-page-title-mobile: 1.375rem;
+  --type-app-metric: 1.5rem; /* 24 → 20 at 390 */
+  --type-app-metric-mobile: 1.25rem;
+  --type-app-section-title: 1rem; /* 16 */
+  --type-app-body: 0.875rem; /* 14 — rows, nav, buttons, table cells */
+  --type-app-meta: 0.8125rem; /* 13 — metadata, timestamps, mono IDs */
+  --type-app-micro: 0.6875rem; /* 11 — uppercase eyebrows only */
+
+  /* Public ramp — marketing pages (desktop / 390) */
+  --type-public-h1: 5.75rem; /* 92 → 46/42 */
+  --type-public-h1-secondary: 5rem; /* 80 */
+  --type-public-h1-mobile: 2.875rem; /* 46 */
+  --type-public-cta-h2: 4.5rem; /* 72 → 38 */
+  --type-public-h2: 3.875rem; /* 62 → 38 */
+  --type-public-h2-mobile: 2.375rem; /* 38 */
+  --type-public-band-h2: 3.5rem; /* 56/48 → 34/32 */
+  --type-public-photo-h2: 2.75rem; /* 44 → 34 */
+  --type-public-card-title: 1.875rem; /* 30 → 26/24/22 */
+  --type-public-numeral: 6.5rem; /* 104 outlined step numerals, Outfit 700 */
+  --type-public-lede: 1.3125rem; /* 21 */
+  --type-public-section-body: 1.1875rem; /* 19 */
+  --type-public-body: 1.0625rem; /* 17 — body, table cells, lists */
+  --type-public-secondary: 1rem; /* 16 — floor; only mono may sit at 15 */
+  --type-public-micro: 0.8125rem; /* 13 uppercase +.1em 600 */
+
+  /* Letter-spacing */
+  --tracking-display: -0.02em;
+  --tracking-card-title: -0.01em;
+  --tracking-micro: 0.12em; /* canvas eyebrows use .12em */
+  --tracking-wordmark: -0.015em;
+
   --line-height-tight: 1.2;
   --line-height-base: 1.5;
 
@@ -67,22 +153,30 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
+  /* Radius — card 20 · nested 16 · inputs 14 · pills 999 */
+  --radius-sm: 0.875rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.25rem;
   --radius-pill: 999px;
 
-  --shadow-sm: 0 1px 2px rgb(16 32 51 / 8%);
-  --shadow-md: 0 12px 30px rgb(16 32 51 / 10%);
-  --shadow-lg: 0 22px 54px rgb(16 32 51 / 18%);
-  --shadow-focus: 0 0 0 3px rgb(15 93 168 / 28%);
+  /* Shadows — card and dialog from the design; sm is the card's close  */
+  /* component alone for flat contexts.                                 */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);
+  --shadow-md: 0 1px 2px rgb(0 0 0 / 8%), 0 12px 32px rgb(0 0 0 / 8%);
+  --shadow-lg: 0 20px 48px rgb(0 0 0 / 16%);
+  --shadow-focus: 0 0 0 3px rgb(15 166 192 / 32%);
 
   --content-width: 72rem;
   --portal-content-width: 82rem;
-  --sidebar-width: 17.5rem;
+  --sidebar-width: 15.5rem; /* 248px */
+  --rail-width: 4.75rem; /* 76px icon rail at 1024 */
   --topbar-height: 4.5rem;
+
+  /* 44px rule: every interactive element keeps a 44px minimum hit      */
+  /* target at every width, box-sizing border-box.                      */
+  --hit-target: 2.75rem;
   --control-height: 2.75rem;
-  --control-height-sm: 2.5rem;
+  --control-height-sm: 2.75rem; /* raised from 40px to honour the 44px rule */
   --control-height-lg: 3.25rem;
 
   --motion-fast: 120ms;

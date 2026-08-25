@@ -5,7 +5,13 @@ import {
   patientRoutes,
   temporaryRoutes,
 } from "../../lib/routes";
-import { patientSessionFixture } from "../../lib/patientFixtures";
+import {
+  patientActionRequired,
+  patientBillingFixture,
+  patientConversations,
+  patientSessionFixture,
+} from "../../lib/patientFixtures";
+import { LinkButton } from "../../components/ui";
 import { PatientBillingPage } from "./PatientBillingPage";
 import { PatientCareRequestDetailPage } from "./PatientCareRequestDetailPage";
 import { PatientCareRequestsPage } from "./PatientCareRequestsPage";
@@ -24,6 +30,21 @@ const pageTitles: Record<string, string> = {
   [patientRoutes.overview]: "Your Care, Clearly Organized",
   [patientRoutes.settings]: "Settings",
 };
+
+/**
+ * Sidebar count pills, per design 21a. Display-only derivations from the
+ * existing fixtures — no new data, no new states.
+ */
+const navBadges: Record<string, number> = {
+  "Billing & Payments": patientBillingFixture.paymentRequiredItems.length,
+  "Care Requests": patientActionRequired.length,
+  Messages: patientConversations.filter((conversation) => conversation.unread).length,
+};
+
+const patientNavWithBadges = patientNavigation.map((item) => ({
+  ...item,
+  badge: navBadges[item.label],
+}));
 
 interface PatientPortalRouterProps {
   pathname: string;
@@ -66,9 +87,14 @@ export function PatientPortalRouter({ pathname }: PatientPortalRouterProps) {
       brandHref={patientRoutes.overview}
       currentPathname={pathname}
       eyebrow="Patient Portal"
-      navItems={patientNavigation}
+      navItems={patientNavWithBadges}
       pageTitle={getPageTitle(pathname)}
       role="patient"
+      sidebarAction={(
+        <LinkButton href={temporaryRoutes.startCare} variant="primary">
+          Start Care
+        </LinkButton>
+      )}
     >
       {renderPatientRoute(pathname)}
     </PortalShell>

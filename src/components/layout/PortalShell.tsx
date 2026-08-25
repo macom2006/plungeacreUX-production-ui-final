@@ -1,11 +1,22 @@
 import { useState, type ReactNode } from "react";
 import { Button, Drawer } from "../ui";
+import logoUrl from "../../assets/plunge-care-logo.png";
+import {
+  BillingIcon,
+  CareRequestsIcon,
+  MessagesIcon,
+  MyChartIcon,
+  OverviewIcon,
+  SettingsIcon,
+} from "./PortalIcons";
 import "./PortalShell.css";
 
 export type PortalRole = "patient" | "provider" | "admin";
 
 export interface PortalNavItem {
   activeWhen?: readonly string[];
+  /** Fixture-derived count shown as a pill on the row. Display only. */
+  badge?: number;
   href: string;
   label: string;
 }
@@ -35,6 +46,20 @@ const navByRole: Record<PortalRole, PortalNavItem[]> = {
   ],
 };
 
+/**
+ * Category-tinted nav icons per the design canvases (21a): each row's icon
+ * carries its category colour; the active row's icon inherits white.
+ * Presentational mapping only — nav data itself stays in src/lib/routes.ts.
+ */
+const navIconByLabel: Record<string, { icon: () => ReactNode; tint: string }> = {
+  "Billing & Payments": { icon: BillingIcon, tint: "billing" },
+  "Care Requests": { icon: CareRequestsIcon, tint: "accent" },
+  Messages: { icon: MessagesIcon, tint: "messages" },
+  "My Chart": { icon: MyChartIcon, tint: "labs" },
+  Overview: { icon: OverviewIcon, tint: "accent" },
+  Settings: { icon: SettingsIcon, tint: "muted" },
+};
+
 export interface PortalShellProps {
   accountDescription?: string;
   accountInitials?: string;
@@ -46,6 +71,8 @@ export interface PortalShellProps {
   navItems?: readonly PortalNavItem[];
   pageTitle: string;
   role?: PortalRole;
+  /** Pinned action above the account card in the sidebar footer (e.g. Start Care). */
+  sidebarAction?: ReactNode;
 }
 
 function isNavItemActive(item: PortalNavItem, currentPathname: string | undefined, index: number) {
@@ -60,25 +87,48 @@ function isNavItemActive(item: PortalNavItem, currentPathname: string | undefine
 
 function PortalNavigation({
   currentPathname,
+  groupLabel,
   items,
   onNavigate,
 }: {
   currentPathname?: string;
+  groupLabel?: string;
   items: readonly PortalNavItem[];
   onNavigate?: () => void;
 }) {
   return (
     <nav className="portal-shell__nav" aria-label="Portal navigation">
-      {items.map((item, index) => (
-        <a
-          aria-current={isNavItemActive(item, currentPathname, index) ? "page" : undefined}
-          href={item.href}
-          key={item.href}
-          onClick={onNavigate}
-        >
-          {item.label}
-        </a>
-      ))}
+      {groupLabel ? <span className="portal-shell__nav-label">{groupLabel}</span> : null}
+      {items.map((item, index) => {
+        const active = isNavItemActive(item, currentPathname, index);
+        const iconEntry = navIconByLabel[item.label];
+
+        return (
+          <a
+            aria-current={active ? "page" : undefined}
+            href={item.href}
+            key={item.href}
+            onClick={onNavigate}
+          >
+            {iconEntry ? (
+              <span
+                aria-hidden="true"
+                className={`portal-shell__nav-icon portal-shell__nav-icon--${iconEntry.tint}`}
+              >
+                <iconEntry.icon />
+              </span>
+            ) : null}
+            <span className="portal-shell__nav-text">{item.label}</span>
+            {item.badge && item.badge > 0 ? (
+              /* Decorative count pill — kept out of the accessible name so the
+                 link still reads as its label; the counts exist in page content. */
+              <span aria-hidden="true" className="portal-shell__nav-badge">
+                {item.badge}
+              </span>
+            ) : null}
+          </a>
+        );
+      })}
     </nav>
   );
 }
@@ -94,6 +144,7 @@ export function PortalShell({
   navItems,
   pageTitle,
   role = "patient",
+  sidebarAction,
 }: PortalShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const resolvedNav = navItems ?? navByRole[role];
@@ -105,12 +156,27 @@ export function PortalShell({
       </a>
       <aside className="portal-shell__sidebar" aria-label="Portal navigation">
         <a className="portal-shell__brand" href={brandHref} aria-label="Plunge Care home">
-          <span className="portal-shell__mark" aria-hidden="true">
-            PC
+          <img alt="" aria-hidden="true" className="portal-shell__logo" src={logoUrl} />
+          <span className="portal-shell__wordmark">
+            <span>Plunge</span>
+            <span className="portal-shell__wordmark-accent">Care</span>
           </span>
-          <span>Plunge Care</span>
         </a>
-        <PortalNavigation currentPathname={currentPathname} items={resolvedNav} />
+        <PortalNavigation
+          currentPathname={currentPathname}
+          groupLabel={eyebrow}
+          items={resolvedNav}
+        />
+        <div className="portal-shell__sidebar-footer">
+          {sidebarAction}
+          <div className="portal-shell__account" aria-label="Signed in account">
+            <span aria-hidden="true">{accountInitials}</span>
+            <div>
+              <strong>{accountName}</strong>
+              <p>{accountDescription}</p>
+            </div>
+          </div>
+        </div>
       </aside>
       <div className="portal-shell__body">
         <header className="portal-shell__topbar">
@@ -123,17 +189,15 @@ export function PortalShell({
           >
             Menu
           </Button>
-          <div>
+          <div className="portal-shell__title">
             <p className="portal-shell__eyebrow">{eyebrow}</p>
             <h1>{pageTitle}</h1>
           </div>
-          <div className="portal-shell__account" aria-label="Signed in account">
-            <span aria-hidden="true">{accountInitials}</span>
-            <div>
-              <strong>{accountName}</strong>
-              <p>{accountDescription}</p>
-            </div>
-          </div>
+          {currentPathname ? (
+            <span aria-hidden="true" className="portal-shell__route">
+              {currentPathname}
+            </span>
+          ) : null}
         </header>
         <main className="portal-shell__main" id="portal-main-content" tabIndex={-1}>
           {children}
@@ -149,6 +213,7 @@ export function PortalShell({
       >
         <PortalNavigation
           currentPathname={currentPathname}
+          groupLabel={eyebrow}
           items={resolvedNav}
           onNavigate={() => setDrawerOpen(false)}
         />

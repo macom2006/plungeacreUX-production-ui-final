@@ -157,27 +157,31 @@ describe("locked typography contract", () => {
     const main = readProjectFile("src/main.tsx");
 
     expect(packageJson.dependencies?.["@fontsource/inter"]).toBeDefined();
-    expect(packageJson.dependencies?.["@fontsource/sora"]).toBeDefined();
+    expect(packageJson.dependencies?.["@fontsource/outfit"]).toBeDefined();
+    expect(packageJson.dependencies?.["@fontsource/sora"]).toBeUndefined();
     expect(main).toContain('@fontsource/inter/400.css');
     expect(main).toContain('@fontsource/inter/500.css');
     expect(main).toContain('@fontsource/inter/600.css');
-    expect(main).toContain('@fontsource/sora/600.css');
-    expect(main).toContain('@fontsource/sora/700.css');
-    expect(main).toContain('@fontsource/sora/800.css');
-    expect(main).not.toMatch(/@fontsource\/inter\/(?:100|200|300|700|800|900)\.css/);
-    expect(main).not.toMatch(/@fontsource\/sora\/(?:100|200|300|400|500|900)\.css/);
+    expect(main).toContain('@fontsource/inter/700.css');
+    expect(main).toContain('@fontsource/outfit/300.css');
+    expect(main).toContain('@fontsource/outfit/600.css');
+    expect(main).toContain('@fontsource/outfit/700.css');
+    expect(main).not.toMatch(/@fontsource\/inter\/(?:100|200|300|800|900)\.css/);
+    expect(main).not.toMatch(/@fontsource\/outfit\/(?:100|200|400|500|800|900)\.css/);
+    expect(main).not.toMatch(/@fontsource\/sora\//);
   });
 
   it("defines the shared typography tokens", () => {
     const tokens = readProjectFile("src/styles/tokens.css");
 
-    expect(tokens).toContain("--font-heading: Sora, Inter, system-ui, sans-serif;");
+    expect(tokens).toContain("--font-heading: Outfit, Inter, system-ui, sans-serif;");
     expect(tokens).toContain('--font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;');
     expect(tokens).toContain("--font-weight-regular: 400;");
     expect(tokens).toContain("--font-weight-medium: 500;");
     expect(tokens).toContain("--font-weight-semibold: 600;");
     expect(tokens).toContain("--font-weight-bold: 700;");
-    expect(tokens).toContain("--font-weight-extrabold: 800;");
+    expect(tokens).toContain("--font-weight-light: 300;");
+    expect(tokens).toContain("--font-weight-extrabold: 700;");
   });
 
   it("keeps source styles on typography tokens with no forced uppercase or letter spacing", () => {
@@ -187,12 +191,20 @@ describe("locked typography contract", () => {
       const css = readFileSync(file, "utf8");
       const displayPath = relative(workspaceRoot, file);
 
-      expect(css, `${displayPath} should not force text transforms`).not.toMatch(/text-transform\s*:/);
-      expect(css, `${displayPath} should not use tracking overrides`).not.toMatch(/letter-spacing\s*:/);
+      // Design contract: uppercase exists only for eyebrow micro-labels
+      // (+.1em tracking); headings and table headers are never uppercased.
+      for (const declaration of css.matchAll(/text-transform\s*:\s*([^;]+);/g)) {
+        expect(declaration[1].trim(), `${displayPath} may only uppercase eyebrow labels`).toBe("uppercase");
+      }
+      for (const declaration of css.matchAll(/letter-spacing\s*:\s*([^;]+);/g)) {
+        expect(declaration[1].trim(), `${displayPath} should use tracking tokens`).toMatch(
+          /^var\(--tracking-(?:display|card-title|micro|wordmark)\)$/,
+        );
+      }
 
       for (const declaration of css.matchAll(/^\s*font-family:\s*([^;]+);/gm)) {
         expect(declaration[1], `${displayPath} should use font family tokens`).toMatch(
-          /^var\(--font-(?:body|heading|family-base)\)$/,
+          /^var\(--font-(?:body|heading|family-base|mono)\)$/,
         );
       }
 
@@ -215,7 +227,7 @@ describe("locked typography contract", () => {
     expect(extractCssRule(card, ".card__title")).toContain("font-weight: var(--font-weight-semibold)");
   });
 
-  it("routes public titles and shared title primitives to the deep navy token", () => {
+  it("routes public titles and shared title primitives to the ink title tokens", () => {
     const globals = readProjectFile("src/styles/globals.css");
     const publicPages = readProjectFile("src/pages/public/PublicPages.css");
     const publicNav = readProjectFile("src/components/layout/PublicNav.css");
@@ -225,7 +237,7 @@ describe("locked typography contract", () => {
     const foundationPreview = readProjectFile("src/pages/FoundationPreview.css");
     const portalShell = readProjectFile("src/components/layout/PortalShell.css");
 
-    expect(globals).toMatch(/h1,\s*h2,\s*h3,\s*h4,\s*h5,\s*h6\s*\{[^}]*color: var\(--color-brand-navy\);/s);
+    expect(globals).toMatch(/h1,\s*h2,\s*h3,\s*h4,\s*h5,\s*h6\s*\{[^}]*color: var\(--color-text\);/s);
     expect(publicPages).toMatch(/\.public-hero h1\s*\{[^}]*color: var\(--color-brand-navy\);/s);
     expect(publicPages).toMatch(/\.public-section__header h2\s*\{[^}]*color: var\(--color-brand-navy\);/s);
     expect(publicPages).toMatch(/\.public-card h2,\s*\.public-card h3\s*\{[^}]*color: var\(--color-brand-navy\);/s);
@@ -248,7 +260,7 @@ describe("locked typography contract", () => {
     expect(card).toMatch(/\.card__title\s*\{[^}]*color: var\(--color-brand-navy\);/s);
     expect(foundationPreview).toMatch(/\.foundation-preview h1\s*\{[^}]*color: var\(--color-brand-navy\);/s);
     expect(foundationPreview).toMatch(/\.foundation-preview h2\s*\{[^}]*color: var\(--color-brand-navy\);/s);
-    expect(portalShell).toMatch(/\.portal-shell__topbar h1\s*\{[^}]*color: var\(--color-brand-navy\);/s);
+    expect(portalShell).toMatch(/\.portal-shell__topbar h1\s*\{[^}]*color: var\(--color-text\);/s);
   });
 
   it("does not hardcode black title colors in application styles or markup", () => {

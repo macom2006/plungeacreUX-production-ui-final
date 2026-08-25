@@ -1,6 +1,6 @@
 .patient-page {
   display: grid;
-  gap: var(--space-6);
+  gap: 20px;
   max-width: 100%;
   min-width: 0;
   width: 100%;
@@ -42,10 +42,8 @@
 }
 
 .patient-page__hero {
-  background: var(--color-brand-navy);
-  border-radius: var(--radius-lg);
-  color: var(--color-text-inverse);
-  padding: clamp(var(--space-6), 4vw, var(--space-10));
+  color: var(--color-text);
+  gap: var(--space-5);
 }
 
 .patient-page__heading h2,
@@ -60,8 +58,17 @@
   margin: 0;
 }
 
+.patient-page__section > h2,
+.patient-message-preview h2,
+.patient-page .card > h2 {
+  font-size: var(--type-app-section-title);
+  letter-spacing: var(--tracking-card-title);
+}
+
 .patient-page__hero h2 {
-  color: var(--color-text-inverse);
+  color: var(--color-text);
+  font-size: var(--type-app-page-title);
+  letter-spacing: var(--tracking-display);
 }
 
 .patient-page__heading p,
@@ -72,20 +79,28 @@
 }
 
 .patient-page__hero p {
-  color: var(--color-info-soft);
-  max-width: 48rem;
+  color: var(--color-text-muted);
+  font-size: var(--type-app-body);
+  max-width: 60ch;
 }
 
-.patient-page__kicker,
 .patient-page__meta,
 .patient-page__table-note {
   color: var(--color-text-muted);
-  font-size: var(--font-size-sm);
+  font-size: var(--type-app-meta);
+  font-weight: var(--font-weight-regular);
+}
+
+.patient-page__kicker {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-micro);
   font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
 }
 
 .patient-page__hero .patient-page__kicker {
-  color: var(--color-surface-mint);
+  color: var(--color-text-muted);
 }
 
 .patient-page__hero-actions,
@@ -106,21 +121,25 @@
 
 .patient-page__section {
   display: grid;
-  gap: var(--space-4);
+  gap: 12px;
 }
 
 .patient-page__card-grid,
 .patient-page__detail-grid,
 .patient-page__dashboard-grid {
   display: grid;
-  gap: var(--space-4);
+  gap: 16px;
   min-width: 0;
 }
 
 .patient-page__card-grid--two,
-.patient-page__dashboard-grid,
 .patient-page__detail-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.patient-page__dashboard-grid {
+  align-items: start;
+  grid-template-columns: 1.35fr minmax(0, 1fr);
 }
 
 .patient-action-card,
