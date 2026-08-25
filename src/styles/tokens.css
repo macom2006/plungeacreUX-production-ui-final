@@ -75,6 +75,9 @@
   --tint-profile: var(--color-role);
   --tint-profile-soft: var(--color-role-soft);
 
+  --color-accent-faint: #7ecbdd; /* filled display numerals (canvas 7a) */
+  --color-closing-band: #12a7c0; /* bright closing CTA band (canvas 7a) */
+
   --color-focus: #0fa6c0;
 
   /* ------------------------------------------------------------------ */

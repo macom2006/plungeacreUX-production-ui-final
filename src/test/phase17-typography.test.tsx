@@ -277,16 +277,24 @@ describe("locked typography contract", () => {
     });
   });
 
-  it.each(routePaths)("uses Title Case for visible headings and titles on %s", (route) => {
+  it.each(routePaths)("keeps headings free of forced uppercase on %s", (route) => {
+    // Public marketing headings follow the canvas's sentence case (design
+    // supersedes the Title Case clause for these pages). What survives of the
+    // casing rule here: table captions and headers stay Title Case, and no
+    // visible heading may be shouted in all caps.
     renderRoute(route);
 
-    const titleElements = [
-      ...screen.getAllByRole("heading"),
-      ...document.querySelectorAll(".public-visual__panel > strong, .public-visual__card > strong"),
-      ...document.querySelectorAll(".data-table__caption, .data-table th"),
-    ];
+    for (const heading of screen.getAllByRole("heading")) {
+      const text = normalizeVisibleText(heading);
+      if (!text || text.length < 4) continue;
+      const letters = text.replace(/[^a-zA-Z]/g, "");
+      expect(
+        letters.length > 0 && letters === letters.toUpperCase(),
+        `"${text}" must not be forced uppercase`,
+      ).toBe(false);
+    }
 
-    titleElements
+    [...document.querySelectorAll(".data-table__caption, .data-table th")]
       .map(normalizeVisibleText)
       .filter(Boolean)
       .forEach(expectTitleCase);

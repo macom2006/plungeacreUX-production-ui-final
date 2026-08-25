@@ -49,7 +49,7 @@ afterEach(() => {
 
 describe("public routing and layout separation", () => {
   it.each([
-    [publicRoutes.home, "Modern Telehealth Care, Made Simple."],
+    [publicRoutes.home, "Modern telehealth care, made simple."],
     [publicRoutes.services, "Online Care That Starts With Provider Review"],
     [publicRoutes.forProviders, "Provider Participation, Presented Clearly"],
     [publicRoutes.pricing, "Clear Pricing Timing Before Payment"],
@@ -67,7 +67,7 @@ describe("public routing and layout separation", () => {
   it("renders the production homepage at root instead of the foundation preview", () => {
     const { container } = renderRoute(publicRoutes.home);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Modern Telehealth Care, Made Simple." })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Modern telehealth care, made simple." })).toBeVisible();
     expect(screen.queryByText("Shared Shell, Tokens, and Primitives")).not.toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\$\d/);
   });
