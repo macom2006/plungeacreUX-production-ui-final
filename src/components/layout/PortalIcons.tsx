@@ -68,3 +68,92 @@ export function SettingsIcon() {
     </svg>
   );
 }
+
+export function ActivityIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M3 12h4l3-8 4 16 3-8h4" />
+    </svg>
+  );
+}
+
+export function PatientsIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+      <path d="M16 4.5a3.5 3.5 0 0 1 0 7" />
+      <path d="M17.5 14.5c2.1.8 3.5 2.9 3.5 5.5" />
+    </svg>
+  );
+}
+
+export function PrescriptionsIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="4" y="3" width="10" height="18" rx="3" transform="rotate(-45 12 12)" />
+      <path d="M8.5 8.5l7 7" />
+    </svg>
+  );
+}
+
+export function CalendarIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="3" y="5" width="18" height="16" rx="3" />
+      <path d="M3 10h18M8 3v4M16 3v4" />
+    </svg>
+  );
+}
+
+export function StatsIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M4 20V10M10 20V4M16 20v-7M21 20H3" />
+    </svg>
+  );
+}
+
+export function EarningsIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="2.5" y="5" width="19" height="14" rx="4" />
+      <circle cx="12" cy="12" r="3" />
+    </svg>
+  );
+}
+
+export function LicensesIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M12 3l7 3v5c0 4.4-2.9 8.2-7 9.5C7.9 19.2 5 15.4 5 11V6z" />
+      <path d="M9.5 12l2 2 3.5-3.5" />
+    </svg>
+  );
+}
+
+export function QueueIcon() {
+  return (
+    <svg {...iconProps}>
+      <path d="M4 6h16M4 12h16M4 18h10" />
+    </svg>
+  );
+}
+
+export function BuildingIcon() {
+  return (
+    <svg {...iconProps}>
+      <rect x="4" y="3" width="16" height="18" rx="2" />
+      <path d="M9 8h2M13 8h2M9 12h2M13 12h2M9 16h6" />
+    </svg>
+  );
+}
+
+export function UsersIcon() {
+  return (
+    <svg {...iconProps}>
+      <circle cx="12" cy="7.5" r="3.5" />
+      <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" />
+    </svg>
+  );
+}

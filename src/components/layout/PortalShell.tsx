@@ -2,12 +2,22 @@ import { useState, type ReactNode } from "react";
 import { Button, Drawer } from "../ui";
 import logoUrl from "../../assets/plunge-care-logo.png";
 import {
+  ActivityIcon,
   BillingIcon,
+  BuildingIcon,
+  CalendarIcon,
   CareRequestsIcon,
+  EarningsIcon,
+  LicensesIcon,
   MessagesIcon,
   MyChartIcon,
   OverviewIcon,
+  PatientsIcon,
+  PrescriptionsIcon,
+  QueueIcon,
   SettingsIcon,
+  StatsIcon,
+  UsersIcon,
 } from "./PortalIcons";
 import "./PortalShell.css";
 
@@ -17,7 +27,15 @@ export interface PortalNavItem {
   activeWhen?: readonly string[];
   /** Fixture-derived count shown as a pill on the row. Display only. */
   badge?: number;
+  /** Renders the row inert with a small tag (e.g. "Soon"). */
+  disabled?: boolean;
   href: string;
+  label: string;
+  tag?: string;
+}
+
+export interface PortalNavGroup {
+  items: readonly PortalNavItem[];
   label: string;
 }
 
@@ -52,12 +70,25 @@ const navByRole: Record<PortalRole, PortalNavItem[]> = {
  * Presentational mapping only — nav data itself stays in src/lib/routes.ts.
  */
 const navIconByLabel: Record<string, { icon: () => ReactNode; tint: string }> = {
+  Activity: { icon: ActivityIcon, tint: "accent" },
   "Billing & Payments": { icon: BillingIcon, tint: "billing" },
+  Billing: { icon: BillingIcon, tint: "billing" },
+  Calendar: { icon: CalendarIcon, tint: "muted" },
+  "Care Queue": { icon: QueueIcon, tint: "accent" },
   "Care Requests": { icon: CareRequestsIcon, tint: "accent" },
+  Dashboard: { icon: OverviewIcon, tint: "accent" },
+  Earnings: { icon: EarningsIcon, tint: "billing" },
+  Labs: { icon: MyChartIcon, tint: "labs" },
+  Licenses: { icon: LicensesIcon, tint: "labs" },
   Messages: { icon: MessagesIcon, tint: "messages" },
   "My Chart": { icon: MyChartIcon, tint: "labs" },
   Overview: { icon: OverviewIcon, tint: "accent" },
+  Patients: { icon: PatientsIcon, tint: "accent" },
+  "Practice Stats": { icon: StatsIcon, tint: "accent" },
+  Prescriptions: { icon: PrescriptionsIcon, tint: "profile" },
+  Providers: { icon: BuildingIcon, tint: "accent" },
   Settings: { icon: SettingsIcon, tint: "muted" },
+  Users: { icon: UsersIcon, tint: "profile" },
 };
 
 export interface PortalShellProps {
@@ -68,11 +99,15 @@ export interface PortalShellProps {
   children: ReactNode;
   currentPathname?: string;
   eyebrow?: string;
+  /** Grouped navigation (Care / Clinical / Practice). Wins over navItems. */
+  navGroups?: readonly PortalNavGroup[];
   navItems?: readonly PortalNavItem[];
   pageTitle: string;
   role?: PortalRole;
   /** Pinned action above the account card in the sidebar footer (e.g. Start Care). */
   sidebarAction?: ReactNode;
+  /** Soft note card above the sidebar footer (e.g. credentials status). */
+  sidebarNote?: ReactNode;
 }
 
 function isNavItemActive(item: PortalNavItem, currentPathname: string | undefined, index: number) {
@@ -106,9 +141,11 @@ function PortalNavigation({
         return (
           <a
             aria-current={active ? "page" : undefined}
-            href={item.href}
-            key={item.href}
-            onClick={onNavigate}
+            aria-disabled={item.disabled || undefined}
+            className={item.disabled ? "portal-shell__nav-item--disabled" : undefined}
+            href={item.disabled ? undefined : item.href}
+            key={`${item.href}-${item.label}`}
+            onClick={item.disabled ? undefined : onNavigate}
           >
             {iconEntry ? (
               <span
@@ -119,6 +156,7 @@ function PortalNavigation({
               </span>
             ) : null}
             <span className="portal-shell__nav-text">{item.label}</span>
+            {item.tag ? <span className="portal-shell__nav-tag">{item.tag}</span> : null}
             {item.badge && item.badge > 0 ? (
               /* Decorative count pill — kept out of the accessible name so the
                  link still reads as its label; the counts exist in page content. */
@@ -141,10 +179,12 @@ export function PortalShell({
   children,
   currentPathname,
   eyebrow = "Foundation Preview",
+  navGroups,
   navItems,
   pageTitle,
   role = "patient",
   sidebarAction,
+  sidebarNote,
 }: PortalShellProps) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const resolvedNav = navItems ?? navByRole[role];
@@ -162,12 +202,24 @@ export function PortalShell({
             <span className="portal-shell__wordmark-accent">Care</span>
           </span>
         </a>
-        <PortalNavigation
-          currentPathname={currentPathname}
-          groupLabel={eyebrow}
-          items={resolvedNav}
-        />
+        {navGroups ? (
+          navGroups.map((group) => (
+            <PortalNavigation
+              currentPathname={currentPathname}
+              groupLabel={group.label}
+              items={group.items}
+              key={group.label}
+            />
+          ))
+        ) : (
+          <PortalNavigation
+            currentPathname={currentPathname}
+            groupLabel={eyebrow}
+            items={resolvedNav}
+          />
+        )}
         <div className="portal-shell__sidebar-footer">
+          {sidebarNote}
           {sidebarAction}
           <div className="portal-shell__account" aria-label="Signed in account">
             <span aria-hidden="true">{accountInitials}</span>
@@ -211,12 +263,24 @@ export function PortalShell({
         position="left"
         title="Portal Navigation"
       >
-        <PortalNavigation
-          currentPathname={currentPathname}
-          groupLabel={eyebrow}
-          items={resolvedNav}
-          onNavigate={() => setDrawerOpen(false)}
-        />
+        {navGroups ? (
+          navGroups.map((group) => (
+            <PortalNavigation
+              currentPathname={currentPathname}
+              groupLabel={group.label}
+              items={group.items}
+              key={group.label}
+              onNavigate={() => setDrawerOpen(false)}
+            />
+          ))
+        ) : (
+          <PortalNavigation
+            currentPathname={currentPathname}
+            groupLabel={eyebrow}
+            items={resolvedNav}
+            onNavigate={() => setDrawerOpen(false)}
+          />
+        )}
       </Drawer>
     </div>
   );

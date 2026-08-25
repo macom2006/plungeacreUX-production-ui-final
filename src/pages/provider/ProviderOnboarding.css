@@ -1,0 +1,225 @@
+/* Provider onboarding — design canvas t24. Own light shell: top bar,
+   step rail band, two-column step content. */
+
+.onboarding {
+  background: var(--color-surface);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.onboarding__topbar {
+  align-items: center;
+  display: flex;
+  gap: 16px;
+  justify-content: space-between;
+  min-height: 68px;
+  padding: 12px 28px;
+}
+
+.onboarding__brand {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--type-app-section-title);
+  font-weight: var(--font-weight-semibold);
+}
+
+.onboarding__brand span {
+  color: var(--color-primary);
+}
+
+.onboarding__topbar-actions {
+  align-items: center;
+  display: inline-flex;
+  gap: 14px;
+}
+
+.onboarding__topbar-meta {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-body);
+}
+
+.onboarding__rail-band {
+  background: var(--color-page);
+  padding: 16px 28px;
+}
+
+.onboarding-rail {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 1180px;
+}
+
+.onboarding-rail__step {
+  align-items: center;
+  border-radius: var(--radius-md);
+  color: var(--color-text-muted);
+  display: flex;
+  font-size: var(--type-app-body);
+  font-weight: var(--font-weight-semibold);
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 14px;
+}
+
+.onboarding-rail__step--active {
+  background: var(--color-surface);
+  border: 1px solid var(--color-primary);
+  color: var(--color-text);
+}
+
+.onboarding-rail__marker {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  display: inline-flex;
+  flex: none;
+  font-size: var(--type-app-meta);
+  height: 26px;
+  justify-content: center;
+  width: 26px;
+}
+
+.onboarding-rail__step--active .onboarding-rail__marker {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.onboarding-rail__step--complete .onboarding-rail__marker {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-text-inverse);
+}
+
+.onboarding__main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0 auto;
+  max-width: 1180px;
+  padding: 28px;
+  width: 100%;
+}
+
+.onboarding__main--narrow {
+  max-width: 640px;
+}
+
+.onboarding__step-count {
+  color: var(--color-action);
+  font-size: var(--type-app-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.onboarding__title {
+  color: var(--color-text);
+  font-size: var(--type-app-page-title);
+  letter-spacing: var(--tracking-display);
+  margin: 0;
+}
+
+.onboarding__lede {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-body);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.onboarding__grid {
+  align-items: start;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 2.4fr minmax(0, 1fr);
+  margin-top: 8px;
+}
+
+.onboarding__column {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.onboarding__aside {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.onboarding__license-row {
+  align-items: center;
+  border-bottom: 1px solid var(--color-divider-soft);
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+  padding: 12px 0;
+}
+
+.onboarding__pricing-row {
+  background: var(--color-page);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+}
+
+.onboarding__pricing-row strong {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.onboarding__pricing-row p {
+  color: var(--color-text);
+  font-size: var(--type-app-body);
+  margin: 0;
+}
+
+.onboarding__pricing-row + .onboarding__pricing-row {
+  margin-top: 10px;
+}
+
+.onboarding__callout {
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-md);
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+}
+
+.onboarding__callout strong {
+  color: var(--color-info);
+  font-size: var(--type-app-body);
+}
+
+.onboarding__callout p {
+  color: var(--color-text);
+  font-size: var(--type-app-meta);
+  margin: 0;
+}
+
+.onboarding__actions {
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+@media (max-width: 1024px) {
+  .onboarding-rail {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .onboarding__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

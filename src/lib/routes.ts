@@ -10,7 +10,38 @@ export type PatientRoutePath =
   | "/patient/billing"
   | "/patient/settings";
 export type PatientDetailRoutePath = `/patient/care-requests/${string}`;
-export type RoutePath = PublicRoutePath | DevelopmentRoutePath | PatientRoutePath | PatientDetailRoutePath;
+export type ProviderRoutePath =
+  | "/provider"
+  | "/provider/queue"
+  | "/provider/patients"
+  | "/provider/prescriptions"
+  | "/provider/labs"
+  | "/provider/messages"
+  | "/provider/stats"
+  | "/provider/earnings"
+  | "/provider/licenses"
+  | "/provider/settings"
+  | "/provider/onboarding";
+export type ProviderDetailRoutePath = `/provider/queue/${string}` | `/provider/patients/${string}`;
+export type AdminRoutePath =
+  | "/admin"
+  | "/admin/providers"
+  | "/admin/patients"
+  | "/admin/licenses"
+  | "/admin/care-requests"
+  | "/admin/billing"
+  | "/admin/users"
+  | "/admin/settings";
+export type AdminDetailRoutePath = `/admin/providers/${string}`;
+export type RoutePath =
+  | PublicRoutePath
+  | DevelopmentRoutePath
+  | PatientRoutePath
+  | PatientDetailRoutePath
+  | ProviderRoutePath
+  | ProviderDetailRoutePath
+  | AdminRoutePath
+  | AdminDetailRoutePath;
 
 export interface NavItem {
   href: MarketingRoutePath;
@@ -69,6 +100,94 @@ export const patientNavigation = [
   { activeWhen: [patientRoutes.billing], href: patientRoutes.billing, label: "Billing & Payments" },
   { activeWhen: [patientRoutes.settings], href: patientRoutes.settings, label: "Settings" },
 ] as const;
+
+export const providerRoutes = {
+  earnings: "/provider/earnings",
+  labs: "/provider/labs",
+  licenses: "/provider/licenses",
+  messages: "/provider/messages",
+  onboarding: "/provider/onboarding",
+  overview: "/provider",
+  patients: "/provider/patients",
+  prescriptions: "/provider/prescriptions",
+  queue: "/provider/queue",
+  settings: "/provider/settings",
+  stats: "/provider/stats",
+} as const satisfies Record<string, ProviderRoutePath>;
+
+export const providerNavigationGroups = [
+  {
+    items: [
+      { activeWhen: [providerRoutes.overview], href: providerRoutes.overview, label: "Dashboard" },
+      { activeWhen: [providerRoutes.queue], href: providerRoutes.queue, label: "Care Queue" },
+      { activeWhen: [providerRoutes.patients], href: providerRoutes.patients, label: "Patients" },
+    ],
+    label: "Care",
+  },
+  {
+    items: [
+      { activeWhen: [providerRoutes.prescriptions], href: providerRoutes.prescriptions, label: "Prescriptions" },
+      { activeWhen: [providerRoutes.labs], href: providerRoutes.labs, label: "Labs" },
+      { activeWhen: [providerRoutes.messages], href: providerRoutes.messages, label: "Messages" },
+      { disabled: true, href: providerRoutes.overview, label: "Calendar", tag: "Soon" },
+    ],
+    label: "Clinical",
+  },
+  {
+    items: [
+      { activeWhen: [providerRoutes.stats], href: providerRoutes.stats, label: "Practice Stats" },
+      { activeWhen: [providerRoutes.earnings], href: providerRoutes.earnings, label: "Earnings" },
+      { activeWhen: [providerRoutes.licenses], href: providerRoutes.licenses, label: "Licenses" },
+      { activeWhen: [providerRoutes.settings], href: providerRoutes.settings, label: "Settings" },
+    ],
+    label: "Practice",
+  },
+] as const;
+
+export const adminRoutes = {
+  billing: "/admin/billing",
+  careRequests: "/admin/care-requests",
+  licenses: "/admin/licenses",
+  overview: "/admin",
+  patients: "/admin/patients",
+  providers: "/admin/providers",
+  settings: "/admin/settings",
+  users: "/admin/users",
+} as const satisfies Record<string, AdminRoutePath>;
+
+export const adminNavigation = [
+  { activeWhen: [adminRoutes.overview], href: adminRoutes.overview, label: "Overview" },
+  { activeWhen: [adminRoutes.providers], href: adminRoutes.providers, label: "Providers" },
+  { activeWhen: [adminRoutes.patients], href: adminRoutes.patients, label: "Patients" },
+  { activeWhen: [adminRoutes.licenses], href: adminRoutes.licenses, label: "Licenses" },
+  { activeWhen: [adminRoutes.careRequests], href: adminRoutes.careRequests, label: "Care Requests" },
+  { activeWhen: [adminRoutes.billing], href: adminRoutes.billing, label: "Billing" },
+  { activeWhen: [adminRoutes.users], href: adminRoutes.users, label: "Users" },
+  { activeWhen: [adminRoutes.settings], href: adminRoutes.settings, label: "Settings" },
+] as const;
+
+export function isProviderPortalPath(pathname: string): boolean {
+  return pathname === "/provider" || pathname.startsWith("/provider/");
+}
+
+export function isAdminPortalPath(pathname: string): boolean {
+  return pathname === "/admin" || pathname.startsWith("/admin/");
+}
+
+export function getProviderQueueRequestId(pathname: string): string | null {
+  const match = pathname.match(/^\/provider\/queue\/([^/]+)$/);
+  return match ? match[1] : null;
+}
+
+export function getProviderPatientId(pathname: string): string | null {
+  const match = pathname.match(/^\/provider\/patients\/([^/]+)$/);
+  return match ? match[1] : null;
+}
+
+export function getAdminProviderId(pathname: string): string | null {
+  const match = pathname.match(/^\/admin\/providers\/([^/]+)$/);
+  return match ? match[1] : null;
+}
 
 export const primaryNavigation: NavItem[] = [
   { href: publicRoutes.services, label: "Services" },
@@ -249,12 +368,55 @@ export function isPatientPortalPath(pathname: string) {
   return pathname === "/patient" || pathname.startsWith("/patient/");
 }
 
+const providerRouteTitles: Record<string, string> = {
+  [providerRoutes.earnings]: "Earnings",
+  [providerRoutes.labs]: "Labs",
+  [providerRoutes.licenses]: "Licenses",
+  [providerRoutes.messages]: "Messages",
+  [providerRoutes.onboarding]: "Provider Onboarding",
+  [providerRoutes.overview]: "Provider Dashboard",
+  [providerRoutes.patients]: "Patients",
+  [providerRoutes.prescriptions]: "Prescriptions",
+  [providerRoutes.queue]: "Care Queue",
+  [providerRoutes.settings]: "Practice Settings",
+  [providerRoutes.stats]: "Practice Stats",
+};
+
+const adminRouteTitles: Record<string, string> = {
+  [adminRoutes.billing]: "Billing",
+  [adminRoutes.careRequests]: "Care Requests",
+  [adminRoutes.licenses]: "Licenses",
+  [adminRoutes.overview]: "Admin Overview",
+  [adminRoutes.patients]: "Patients",
+  [adminRoutes.providers]: "Providers",
+  [adminRoutes.settings]: "Admin Settings",
+  [adminRoutes.users]: "Users",
+};
+
+function portalMetadata(title: string): RouteMetadata {
+  return {
+    description: "Plunge Care portal.",
+    robots: "noindex, nofollow",
+    title: `${title} | Plunge Care`,
+  };
+}
+
 export function getRouteMetadata(pathname: string): RouteMetadata {
   const staticPatientMetadata = patientRouteMetadata[pathname as PatientRoutePath];
 
   if (staticPatientMetadata) return staticPatientMetadata;
   if (getPatientRequestId(pathname)) return patientRouteMetadata.patientRequestDetail;
   if (isPatientPortalPath(pathname)) return patientRouteMetadata.patientNotFound;
+
+  if (isProviderPortalPath(pathname)) {
+    if (getProviderQueueRequestId(pathname)) return portalMetadata("Request Review");
+    return portalMetadata(providerRouteTitles[pathname] ?? "Provider Portal");
+  }
+
+  if (isAdminPortalPath(pathname)) {
+    if (getAdminProviderId(pathname)) return portalMetadata("Provider Record");
+    return portalMetadata(adminRouteTitles[pathname] ?? "Admin Console");
+  }
 
   return routeMetadata[pathname as keyof typeof routeMetadata] ?? routeMetadata.notFound;
 }

@@ -1,0 +1,76 @@
+/* Admin console — design canvases t25–t27. Table-first; app ramp. */
+
+.admin-tiles {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.admin-tile {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.admin-tile__label {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.admin-tile strong {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--type-app-metric);
+  font-weight: var(--font-weight-semibold);
+}
+
+.admin-tile--warning strong { color: var(--color-warning); }
+.admin-tile--danger strong { color: var(--color-danger); }
+
+.admin-tile span:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--type-app-meta);
+}
+
+.admin-overview__grid {
+  align-items: start;
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.admin-rules div + div {
+  margin-top: 12px;
+}
+
+.admin-rules strong {
+  color: var(--color-text-muted);
+  display: block;
+  font-size: var(--type-app-micro);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-micro);
+  text-transform: uppercase;
+}
+
+.admin-rules p {
+  color: var(--color-text);
+  font-size: var(--type-app-body);
+  margin: 2px 0 0;
+}
+
+@media (max-width: 1024px) {
+  .admin-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .admin-overview__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
