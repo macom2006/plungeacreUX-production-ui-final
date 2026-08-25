@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import heroPatientUrl from "../../assets/hero-patient.png";
 import { PublicLayout } from "../../components/layout";
 import type { PublicRoutePath } from "../../lib/routes";
 import "./PublicPages.css";
@@ -78,11 +79,22 @@ interface HeroVisualProps {
 
 export function HeroVisual({ label, variant }: HeroVisualProps) {
   // DESIGN LOCK / CODE-CHANGES: the CSS illustration card stack is replaced by
-  // a public-media slot until photography exists; the slot names its subject
-  // visibly, as the reference renders. The homepage slot is 440/220; every
-  // other hero slot is 420/210 (t29 29a vs t30 30a-30f).
+  // a public-media slot; the canvas marks every photo as a drop-in slot. The
+  // homepage slot now carries the production hero photo (hero-patient.png
+  // from plungecare.com), colour-blended into the palette by the slot's
+  // tint overlay. Slots without photography still name their subject
+  // visibly, as the reference renders. Homepage is 440/220; every other
+  // hero slot is 420/210 (t29 29a vs t30 30a-30f).
+  if (variant === "home") {
+    return (
+      <div className="public-media public-media--home public-media--photo">
+        <img alt={label} src={heroPatientUrl} />
+      </div>
+    );
+  }
+
   return (
-    <div className={variant === "home" ? "public-media public-media--home" : "public-media"} role="img" aria-label={label}>
+    <div className="public-media" role="img" aria-label={label}>
       <span className="public-media__caption">{label}</span>
     </div>
   );

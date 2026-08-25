@@ -459,6 +459,25 @@ div:has(> #final-cta-title) > p:last-child {
   color: var(--color-primary);
 }
 
+/* Production photography in a drop-in slot: cover-fit portrait, face kept
+   in frame, and a soft accent-to-scrim wash so the photo blends into the
+   locked palette instead of sitting on top of it. */
+.public-media--photo { border: 0; }
+.public-media--photo img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  width: 100%;
+}
+.public-media--photo::after {
+  background: linear-gradient(160deg, rgb(15 166 192 / 10%), rgb(69 117 146 / 22%));
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
 /* 404 routing card (30g): 62/600 h1, 21px muted lede on a 56ch measure. */
 .public-not-found h1 {
   color: var(--color-text);
