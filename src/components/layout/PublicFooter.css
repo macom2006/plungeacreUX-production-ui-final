@@ -1,5 +1,5 @@
 .public-footer {
-  background: var(--color-brand-navy);
+  background: var(--color-footer);
   color: var(--color-text-inverse);
   padding: var(--space-12) clamp(var(--space-4), 4vw, var(--space-10)) var(--space-8);
 }
