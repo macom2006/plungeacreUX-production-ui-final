@@ -470,7 +470,7 @@ div:has(> #final-cta-title) > p:last-child {
   object-position: center 22%;
   width: 100%;
 }
-.public-media--photo::after {
+.public-media--photo:not(.public-media--scrim)::after {
   background: linear-gradient(160deg, rgb(15 166 192 / 10%), rgb(69 117 146 / 22%));
   content: "";
   inset: 0;

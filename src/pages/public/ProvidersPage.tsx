@@ -1,3 +1,4 @@
+import heroVideoProviderUrl from "../../assets/hero-video-provider.jpg";
 import { LinkButton, Accordion } from "../../components/ui";
 import { faqItems, providerBenefits, publicCtas } from "../../lib/publicContent";
 import { publicRoutes } from "../../lib/routes";
@@ -62,7 +63,7 @@ export function ProvidersPage() {
           </>
         )}
         visual="providers"
-        visualLabel="Illustration of provider marketplace participation and provider-led review"
+        visualLabel="Photo — clinician using the Plunge Care provider workspace"
       />
 
       <section className="public-section" aria-labelledby="provider-benefits-title">
@@ -119,12 +120,8 @@ export function ProvidersPage() {
             <div>
               <Accordion defaultOpenIds={[providerFaqs[0]?.id ?? ""]} items={providerFaqs} />
             </div>
-            <div
-              aria-label="Photo — clinician answering provider questions"
-              className="public-media public-media--paired"
-              role="img"
-            >
-              <span className="public-media__caption">Paired photo — clinician answering provider questions</span>
+            <div aria-hidden="true" className="public-media public-media--paired public-media--photo">
+              <img alt="" src={heroVideoProviderUrl} />
             </div>
           </div>
         </div>

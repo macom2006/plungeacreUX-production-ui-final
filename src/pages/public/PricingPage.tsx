@@ -1,3 +1,4 @@
+import forPatientsHomeCareUrl from "../../assets/for-patients-home-care.jpg";
 import { LinkButton } from "../../components/ui";
 import { pricingItems, pricingPrinciples, publicCtas } from "../../lib/publicContent";
 import { publicRoutes } from "../../lib/routes";
@@ -43,7 +44,7 @@ export function PricingPage() {
           </>
         )}
         visual="pricing"
-        visualLabel="Illustration of pricing timing, provider fees, and laboratory review safeguards"
+        visualLabel="Photo — patient reviewing her Plunge Care dashboard"
       />
 
       <section className="public-section" aria-labelledby="pricing-values-title">
@@ -71,8 +72,8 @@ export function PricingPage() {
       {/* t30 30c: the laboratory safeguard stated once, full-bleed, between
           the value list and the principles grid. */}
       <section aria-label="Laboratory review safeguard" className="public-section public-section--scrim">
-        <div aria-hidden="true" className="public-media public-media--scrim">
-          <span className="public-media__caption">Full-bleed photo — lab work awaiting provider review</span>
+        <div aria-hidden="true" className="public-media public-media--scrim public-media--photo">
+          <img alt="" src={forPatientsHomeCareUrl} />
         </div>
         <div className="public-container">
           <div>

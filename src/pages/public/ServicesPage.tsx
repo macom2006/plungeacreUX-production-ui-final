@@ -1,3 +1,4 @@
+import forProvidersHeroUrl from "../../assets/for-providers-hero.jpg";
 import { LinkButton } from "../../components/ui";
 import { careProcessSteps, publicCtas, serviceCategories } from "../../lib/publicContent";
 import { publicRoutes } from "../../lib/routes";
@@ -27,7 +28,7 @@ export function ServicesPage() {
           </>
         )}
         visual="services"
-        visualLabel="Illustration of service categories, provider review, and laboratory request timing"
+        visualLabel="Photo — patient using the Plunge Care app on her phone"
       />
 
       <section className="public-section" aria-labelledby="service-categories-title">
@@ -94,8 +95,8 @@ export function ServicesPage() {
       {/* t30 30a: one full-bleed scrim band per page closes Services before
           the footer. Copy below is the reference's — flagged as new. */}
       <section aria-label="Provider decision assurance" className="public-section public-section--scrim">
-        <div aria-hidden="true" className="public-media public-media--scrim">
-          <span className="public-media__caption">Full-bleed photo — provider reviewing a care request</span>
+        <div aria-hidden="true" className="public-media public-media--scrim public-media--photo">
+          <img alt="" src={forProvidersHeroUrl} />
         </div>
         <div className="public-container">
           <div>

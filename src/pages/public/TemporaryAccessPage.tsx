@@ -57,7 +57,7 @@ export function TemporaryAccessPage({ pathname }: TemporaryAccessPageProps) {
         lede={content.lede}
         title={content.title}
         visual="temporary"
-        visualLabel="Illustration showing links to Plunge Care information while secure access is prepared"
+        visualLabel="Photo — patient starting a care request on Plunge Care"
       />
 
       <section className="public-section" aria-labelledby="access-options-title">

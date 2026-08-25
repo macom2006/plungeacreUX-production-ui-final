@@ -1,3 +1,5 @@
+import forPatientsPortalUserUrl from "../../assets/for-patients-portal-user.jpg";
+import forProvidersHeroUrl from "../../assets/for-providers-hero.jpg";
 import { LinkButton, Accordion } from "../../components/ui";
 import {
   careProcessSteps,
@@ -109,8 +111,8 @@ export function HomePage() {
           the two strings are NEW (no publicContent source) and are flagged in
           the summary for a ruling. */}
       <section aria-label="Provider review assurance" className="public-section public-section--scrim">
-        <div aria-hidden="true" className="public-media public-media--scrim">
-          <span className="public-media__caption">Full-bleed photo — clinician reviewing a request</span>
+        <div aria-hidden="true" className="public-media public-media--scrim public-media--photo">
+          <img alt="" src={forProvidersHeroUrl} />
         </div>
         <div className="public-container">
           <div>
@@ -190,8 +192,8 @@ export function HomePage() {
                 <LinkButton href={publicRoutes.pricing}>{publicCtas.seePricing.label}</LinkButton>
               </div>
             </div>
-            <div aria-hidden="true" className="public-media public-media--pricing">
-              <span className="public-media__caption">Paired photo — patient reviewing costs before payment</span>
+            <div aria-hidden="true" className="public-media public-media--pricing public-media--photo">
+              <img alt="" src={forPatientsPortalUserUrl} />
             </div>
           </div>
         </div>

@@ -1,5 +1,10 @@
 import type { ReactNode } from "react";
+import forPatientsHeroUrl from "../../assets/for-patients-hero.jpg";
+import forPatientsHomeCareUrl from "../../assets/for-patients-home-care.jpg";
+import forPatientsPortalUserUrl from "../../assets/for-patients-portal-user.jpg";
+import forProvidersWorkflowUrl from "../../assets/for-providers-workflow.jpg";
 import heroPatientUrl from "../../assets/hero-patient.png";
+import servicesHeroPersonUrl from "../../assets/services-hero-person.jpg";
 import { PublicLayout } from "../../components/layout";
 import type { PublicRoutePath } from "../../lib/routes";
 import "./PublicPages.css";
@@ -77,25 +82,30 @@ interface HeroVisualProps {
   variant: HeroVisualVariant;
 }
 
+// DESIGN LOCK / CODE-CHANGES: the CSS illustration card stack is replaced by
+// a public-media slot; the canvas marks every photo as a drop-in slot. The
+// slots now carry the production site's photography (plungecare.com),
+// matched to each slot's named subject and colour-blended into the palette
+// by the slot's tint overlay. Homepage is 440/220; every other hero slot is
+// 420/210 (t29 29a vs t30 30a-30f).
+const heroPhotoByVariant: Record<HeroVisualVariant, string> = {
+  faq: forPatientsHomeCareUrl,
+  home: heroPatientUrl,
+  pricing: forPatientsPortalUserUrl,
+  providers: forProvidersWorkflowUrl,
+  services: servicesHeroPersonUrl,
+  temporary: forPatientsHeroUrl,
+};
+
 export function HeroVisual({ label, variant }: HeroVisualProps) {
-  // DESIGN LOCK / CODE-CHANGES: the CSS illustration card stack is replaced by
-  // a public-media slot; the canvas marks every photo as a drop-in slot. The
-  // homepage slot now carries the production hero photo (hero-patient.png
-  // from plungecare.com), colour-blended into the palette by the slot's
-  // tint overlay. Slots without photography still name their subject
-  // visibly, as the reference renders. Homepage is 440/220; every other
-  // hero slot is 420/210 (t29 29a vs t30 30a-30f).
-  if (variant === "home") {
-    return (
-      <div className="public-media public-media--home public-media--photo">
-        <img alt={label} src={heroPatientUrl} />
-      </div>
-    );
-  }
+  const photoClass =
+    variant === "home"
+      ? "public-media public-media--home public-media--photo"
+      : "public-media public-media--photo";
 
   return (
-    <div className="public-media" role="img" aria-label={label}>
-      <span className="public-media__caption">{label}</span>
+    <div className={photoClass}>
+      <img alt={label} src={heroPhotoByVariant[variant]} />
     </div>
   );
 }

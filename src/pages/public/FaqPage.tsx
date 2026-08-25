@@ -23,7 +23,7 @@ export function FaqPage() {
           </>
         )}
         visual="faq"
-        visualLabel="Illustration of common Plunge Care questions and helpful answers"
+        visualLabel="Photo — patient at home reviewing results and messaging her care team"
       />
 
       <section className="public-section" aria-labelledby="faq-title">
