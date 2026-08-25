@@ -58,6 +58,9 @@ a:hover { color: var(--color-action-hover); }
 .public-nav { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 .public-nav__inner,
 .public-footer__inner { width: 100%; max-width: var(--content-width); margin-inline: auto; }
+.public-nav__brand { font-size: 1.25rem; }        /* 20 — --font-size-xl is 30 in the new ramp */
+.public-footer__wordmark { font-size: 1.375rem; }  /* 22 */
+@media (max-width: 560px) { .public-nav__brand { font-size: 1.125rem; } .public-footer__wordmark { font-size: 1.1875rem; } }
 .public-nav__links a[aria-current="page"] { background: var(--color-surface-mint); color: var(--color-action); border-radius: var(--radius-pill); }
 .public-footer { background: var(--color-footer); }
 .public-footer__wordmark span:last-child span:last-child { color: var(--color-surface-mint); }
@@ -104,8 +107,20 @@ a:hover { color: var(--color-action-hover); }
   .public-process--numerals { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---------- Onboarding shell: NOT PublicNav ---------- */
+/* PublicNav always renders __links, Sign in, Start care and a mobile drawer, and .public-nav is a
+   three-column grid. The onboarding setup header is brand + Save and exit only, so it gets its own
+   class rather than borrowing one whose CSS assumes a structure the component cannot produce. */
+.onboarding-nav { position: sticky; top: 0; z-index: 50; background: var(--color-surface); border-bottom: 1px solid rgb(39 76 99 / 10%); padding-inline: clamp(1.25rem, 4vw, 2.5rem); padding-block: 0.625rem; }
+.onboarding-nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: var(--content-width); margin-inline: auto; min-height: 44px; }
+.onboarding-nav__brand { display: flex; align-items: center; gap: 0.625rem; min-height: 44px; text-decoration: none; color: var(--color-text); }
+.onboarding-nav__wordmark { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; letter-spacing: var(--tracking-tight); }
+.onboarding-nav__actions { display: flex; align-items: center; gap: 0.75rem; }
+@media (max-width: 560px) { .onboarding-nav__wordmark { font-size: 1.125rem; } }
+
 /* ---------- PortalShell.css ---------- */
 @media (max-width: 1024px) { :root { --sidebar-width: var(--sidebar-rail-width); } }
+
 
 /* ------------------------------------------------------------------ */
 /* Reconciliation appendix — values read directly off the t29/t30      */
@@ -121,12 +136,30 @@ a:hover { color: var(--color-action-hover); }
 .public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
 .public-section--scrim h2 { font-size: var(--font-size-3xl); line-height: 1.05; margin: 0; }
 .public-section--scrim p { color: rgb(255 255 255 / 90%); font-size: var(--font-size-lg); margin: 12px 0 0; }
-.public-cta--band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
-.public-cta--band h2 { font-size: var(--font-size-5xl); letter-spacing: -0.03em; line-height: 1.03; margin: 10px 0 0; }
-.public-cta--band > div > p:last-child { font-size: var(--font-size-lede); color: var(--color-text-muted); max-width: 56ch; margin: 14px 0 0; }
+/* Closing CTA — no new class ships (EXPORT-RECEIPT #4): the mint card is
+   dropped and the section carries the treatment, hooked on the id the page
+   already renders. */
+.public-container > div:has(> div > #final-cta-title) {
+  align-items: center;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#final-cta-title {
+  font-size: var(--font-size-5xl);
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+  margin: 10px 0 0;
+}
+div:has(> #final-cta-title) > p:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lede);
+  margin: 14px 0 0;
+  max-width: 56ch;
+}
 @media (max-width: 768px) {
-  .public-cta--band { grid-template-columns: minmax(0, 1fr); }
-  .public-cta--band h2 { font-size: 2.375rem; }
+  .public-container > div:has(> div > #final-cta-title) { grid-template-columns: minmax(0, 1fr); }
+  #final-cta-title { font-size: 2.375rem; }
 }
 
 /* The nav's grid moves onto __inner so the wrapper carries the measure and
@@ -234,15 +267,7 @@ a:hover { color: var(--color-action-hover); }
   }
 }
 
-/* Wordmark treatment per the current reference export: nav wordmark 20px
-   desktop / 18px at 390; footer wordmark is a white chip (16px radius,
-   12x18 padding, 30px mark) with 22px / 19px ink lettering. */
-.public-nav__wordmark {
-  font-family: var(--font-heading);
-  font-size: 20px;
-  font-weight: var(--font-weight-semibold);
-  letter-spacing: var(--tracking-tight);
-}
+/* (nav wordmark size now ships in the delta) */
 
 .public-footer__wordmark {
   align-items: center;
@@ -263,7 +288,3 @@ a:hover { color: var(--color-action-hover); }
   letter-spacing: var(--tracking-tight);
 }
 
-@media (max-width: 520px) {
-  .public-nav__wordmark { font-size: 18px; }
-  .public-footer__wordmark > span:last-child { font-size: 19px; }
-}

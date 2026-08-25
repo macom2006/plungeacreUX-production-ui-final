@@ -204,7 +204,7 @@ export function HomePage() {
 
       <section className="public-section" aria-labelledby="final-cta-title">
         <div className="public-container">
-          <div className="public-cta--band">
+          <div>
             <div>
               <p className="public-eyebrow">Next Step</p>
               <h2 id="final-cta-title">Ready to Understand Your Options?</h2>
