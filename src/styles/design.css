@@ -233,3 +233,37 @@ a:hover { color: var(--color-action-hover); }
     padding-inline: 20px;
   }
 }
+
+/* Wordmark treatment per the current reference export: nav wordmark 20px
+   desktop / 18px at 390; footer wordmark is a white chip (16px radius,
+   12x18 padding, 30px mark) with 22px / 19px ink lettering. */
+.public-nav__wordmark {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+.public-footer__wordmark {
+  align-items: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  display: inline-flex;
+  gap: 10px;
+  padding: 12px 18px;
+  width: fit-content;
+}
+
+.public-footer__wordmark > span:last-child {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+@media (max-width: 520px) {
+  .public-nav__wordmark { font-size: 18px; }
+  .public-footer__wordmark > span:last-child { font-size: 19px; }
+}
