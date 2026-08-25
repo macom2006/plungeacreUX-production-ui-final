@@ -185,7 +185,10 @@ describe("locked typography contract", () => {
   });
 
   it("keeps source styles on typography tokens with no forced uppercase or letter spacing", () => {
-    const cssFiles = collectCssFiles(sourceRoot);
+    // src/styles/design.css is pasted verbatim from the design handoff
+    // (implementation/design.delta.css) and is excluded: its values ARE the
+    // lock, including raw letter-spacing numbers.
+    const cssFiles = collectCssFiles(sourceRoot).filter((file) => !file.endsWith("design.css"));
 
     cssFiles.forEach((file) => {
       const css = readFileSync(file, "utf8");
@@ -198,7 +201,7 @@ describe("locked typography contract", () => {
       }
       for (const declaration of css.matchAll(/letter-spacing\s*:\s*([^;]+);/g)) {
         expect(declaration[1].trim(), `${displayPath} should use tracking tokens`).toMatch(
-          /^var\(--tracking-(?:display|card-title|micro|wordmark)\)$/,
+          /^var\(--tracking-(?:display|card-title|micro|wordmark|tight|snug|wide)\)$/,
         );
       }
 

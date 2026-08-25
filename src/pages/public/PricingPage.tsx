@@ -1,3 +1,4 @@
+import forPatientsHomeCareUrl from "../../assets/for-patients-home-care.jpg";
 import { LinkButton } from "../../components/ui";
 import { pricingItems, pricingPrinciples, publicCtas } from "../../lib/publicContent";
 import { publicRoutes } from "../../lib/routes";
@@ -18,10 +19,32 @@ export function PricingPage() {
           </>
         )}
         eyebrow="Pricing"
+        figures={(
+          <>
+            <span>
+              <strong>$65</strong>
+              <span>flat initial visit</span>
+            </span>
+            <span>
+              <strong>+$15</strong>
+              <span>platform fee</span>
+            </span>
+            <span>
+              <strong>$0</strong>
+              <span>labs before review</span>
+            </span>
+          </>
+        )}
         lede="See when charges are presented, what listed fees cover, and how laboratory requests are handled after provider review."
-        title="Clear Pricing Timing Before Payment"
+        title={(
+          <>
+            Clear Pricing Timing{" "}
+            <br />
+            <span className="public-hero__accent">Before Payment</span>
+          </>
+        )}
         visual="pricing"
-        visualLabel="Illustration of pricing timing, provider fees, and laboratory review safeguards"
+        visualLabel="Photo — patient reviewing her Plunge Care dashboard"
       />
 
       <section className="public-section" aria-labelledby="pricing-values-title">
@@ -42,6 +65,20 @@ export function PricingPage() {
                 <strong className="public-pricing-item__value">{item.value}</strong>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* t30 30c: the laboratory safeguard stated once, full-bleed, between
+          the value list and the principles grid. */}
+      <section aria-label="Laboratory review safeguard" className="public-section public-section--scrim">
+        <div aria-hidden="true" className="public-media public-media--scrim public-media--photo">
+          <img alt="" src={forPatientsHomeCareUrl} />
+        </div>
+        <div className="public-container">
+          <div>
+            <h2>No Charge Until Provider Review</h2>
+            <p>Laboratory requests are reviewed before any lab charge appears.</p>
           </div>
         </div>
       </section>

@@ -1,4 +1,10 @@
 import type { ReactNode } from "react";
+import forPatientsHeroUrl from "../../assets/for-patients-hero.jpg";
+import forPatientsHomeCareUrl from "../../assets/for-patients-home-care.jpg";
+import forPatientsPortalUserUrl from "../../assets/for-patients-portal-user.jpg";
+import forProvidersWorkflowUrl from "../../assets/for-providers-workflow.jpg";
+import heroPatientUrl from "../../assets/hero-patient.png";
+import servicesHeroPersonUrl from "../../assets/services-hero-person.jpg";
 import { PublicLayout } from "../../components/layout";
 import type { PublicRoutePath } from "../../lib/routes";
 import "./PublicPages.css";
@@ -11,8 +17,10 @@ interface PublicPageShellProps {
 interface PageHeroProps {
   actions?: ReactNode;
   eyebrow: string;
+  /** t29: proof figures rendered on a divided rule beneath the actions. */
+  figures?: ReactNode;
   lede: string;
-  title: string;
+  title: ReactNode;
   visual?: HeroVisualVariant;
   visualLabel?: string;
 }
@@ -34,15 +42,21 @@ export function PublicPageShell({ children, pathname }: PublicPageShellProps) {
   );
 }
 
-export function PageHero({ actions, eyebrow, lede, title, visual = "home", visualLabel }: PageHeroProps) {
+export function PageHero({ actions, eyebrow, figures, lede, title, visual = "home", visualLabel }: PageHeroProps) {
+  // t30: every public hero is the split treatment (30a-30f all render
+  // public-hero--split), so the modifier is no longer optional.
   return (
-    <section className="public-hero" aria-labelledby="page-title">
+    <section
+      aria-labelledby="page-title"
+      className={visual === "home" ? "public-hero public-hero--split public-hero--home" : "public-hero public-hero--split"}
+    >
       <div className="public-container public-hero__grid">
         <div className="public-hero__content">
           <p className="public-eyebrow">{eyebrow}</p>
           <h1 id="page-title">{title}</h1>
           <p>{lede}</p>
           {actions ? <div className="public-actions">{actions}</div> : null}
+          {figures ? <div className="public-hero__figures">{figures}</div> : null}
         </div>
         <HeroVisual
           label={visualLabel ?? "Illustration of Plunge Care provider review and clear next steps"}
@@ -68,96 +82,30 @@ interface HeroVisualProps {
   variant: HeroVisualVariant;
 }
 
-interface HeroVisualContent {
-  cards: Array<{
-    eyebrow: string;
-    text: string;
-    title: string;
-  }>;
-  heading: string;
-  note: string;
-}
-
-const visualContent: Record<HeroVisualVariant, HeroVisualContent> = {
-  faq: {
-    cards: [
-      { eyebrow: "Care", text: "What happens after I submit?", title: "Request Review" },
-      { eyebrow: "Pricing", text: "When will I see the cost?", title: "Before Payment" },
-      { eyebrow: "Labs", text: "No charge until provider review.", title: "Review First" },
-    ],
-    heading: "Answers Before You Begin",
-    note: "Helpful guidance for patients and providers.",
-  },
-  home: {
-    cards: [
-      { eyebrow: "Request", text: "Share what you need.", title: "Tell Us What Is Going On" },
-      { eyebrow: "Review", text: "A licensed provider reviews your request.", title: "Provider-Led Care" },
-      { eyebrow: "Next Step", text: "Clear guidance follows review.", title: "Know What Comes Next" },
-    ],
-    heading: "Online Care With a Calmer Path Forward",
-    note: "Simple steps, provider review, and transparent payment timing.",
-  },
-  pricing: {
-    cards: [
-      { eyebrow: "Initial Visit", text: "$65 flat", title: "Open-Practice Care" },
-      { eyebrow: "Provider Fees", text: "Shown before payment.", title: "Clear Before You Pay" },
-      { eyebrow: "Laboratory", text: "No charge until provider review.", title: "Review First" },
-    ],
-    heading: "Pricing Timing Without Surprises",
-    note: "Applicable charges are shown before payment.",
-  },
-  providers: {
-    cards: [
-      { eyebrow: "Marketplace", text: "Reach patients seeking online care.", title: "Modern Care Access" },
-      { eyebrow: "Review", text: "Clinical decisions remain provider-led.", title: "Professional Judgment" },
-      { eyebrow: "Participation", text: "Profile and license details may be requested.", title: "Clear Requirements" },
-    ],
-    heading: "Built for Provider-Led Participation",
-    note: "A professional marketplace overview for licensed providers.",
-  },
-  services: {
-    cards: [
-      { eyebrow: "Everyday Needs", text: "Start with a care concern.", title: "Online Requests" },
-      { eyebrow: "Labs", text: "Provider review comes first.", title: "Lab Request Timing" },
-      { eyebrow: "Follow-Through", text: "Understand the next step.", title: "Clear Communication" },
-    ],
-    heading: "Services Shaped Around Review",
-    note: "Care categories are explained clearly before you begin.",
-  },
-  temporary: {
-    cards: [
-      { eyebrow: "Services", text: "Review care categories.", title: "Explore Care" },
-      { eyebrow: "Pricing", text: "Understand payment timing.", title: "See Pricing" },
-      { eyebrow: "FAQ", text: "Read common questions.", title: "Get Oriented" },
-    ],
-    heading: "Secure Access Is Being Prepared",
-    note: "Useful public information is available while account access is readied.",
-  },
+// DESIGN LOCK / CODE-CHANGES: the CSS illustration card stack is replaced by
+// a public-media slot; the canvas marks every photo as a drop-in slot. The
+// slots now carry the production site's photography (plungecare.com),
+// matched to each slot's named subject and colour-blended into the palette
+// by the slot's tint overlay. Homepage is 440/220; every other hero slot is
+// 420/210 (t29 29a vs t30 30a-30f).
+const heroPhotoByVariant: Record<HeroVisualVariant, string> = {
+  faq: forPatientsHomeCareUrl,
+  home: heroPatientUrl,
+  pricing: forPatientsPortalUserUrl,
+  providers: forProvidersWorkflowUrl,
+  services: servicesHeroPersonUrl,
+  temporary: forPatientsHeroUrl,
 };
 
 export function HeroVisual({ label, variant }: HeroVisualProps) {
-  const content = visualContent[variant];
+  const photoClass =
+    variant === "home"
+      ? "public-media public-media--home public-media--photo"
+      : "public-media public-media--photo";
 
   return (
-    <div className={`public-visual public-visual--${variant}`} role="img" aria-label={label}>
-      <div className="public-visual__media" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <div className="public-visual__panel">
-        <strong>{content.heading}</strong>
-        <p>{content.note}</p>
-      </div>
-      <div className="public-visual__cards">
-        {content.cards.map((card) => (
-          <div className="public-visual__card" key={`${variant}-${card.eyebrow}`}>
-            <span className="public-visual__eyebrow">{card.eyebrow}</span>
-            <strong>{card.title}</strong>
-            <span>{card.text}</span>
-          </div>
-        ))}
-      </div>
+    <div className={photoClass}>
+      <img alt={label} src={heroPhotoByVariant[variant]} />
     </div>
   );
 }

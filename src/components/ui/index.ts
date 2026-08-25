@@ -63,7 +63,7 @@ export { Spinner } from "./Spinner";
 export type { SpinnerProps } from "./Spinner";
 export { StatusBadge } from "./StatusBadge";
 export type { CareStatus, StatusBadgeProps, StatusBadgeTone } from "./StatusBadge";
-export { careStatusTone } from "./StatusBadge";
+export { careStatusTone, licenceStatusTone } from "./StatusBadge";
 export { Switch } from "./Switch";
 export type { SwitchProps } from "./Switch";
 export { Tabs } from "./Tabs";

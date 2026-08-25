@@ -1,0 +1,508 @@
+/* design.delta.css — the only new rules the locked design needs.
+   Load after the existing component CSS. Ordered by the file it amends. */
+
+/* ---------- globals.css ---------- */
+h1, h2, h3, h4, h5, h6 { color: var(--color-text); letter-spacing: var(--tracking-tight); }
+a { color: var(--color-action); }
+a:hover { color: var(--color-action-hover); }
+
+/* ---------- Button.css: pills, not 8px rects ---------- */
+.button { border-radius: var(--radius-pill); }
+.button--secondary { border-color: var(--color-border-strong); color: var(--color-text); }
+.button--secondary:hover:not(:disabled) { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-surface); }
+.button--ghost { color: var(--color-text); }
+.button--ghost:hover:not(:disabled) { background: var(--color-surface-mint); color: var(--color-primary); }
+
+/* ---------- Card.css: 20px, borderless, and a column flex container ---------- */
+.card {
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 1.125rem;                 /* 18 */
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;                     /* 14 — this is what separates title from content */
+}
+.card__title { font-size: var(--app-size-card); color: var(--color-text); margin: 0; line-height: 1.2; }
+
+/* ---------- Form.css ---------- */
+.form-control, .select-wrap, .textarea { border-radius: var(--radius-md); border-color: var(--color-border-strong); }
+.form-field__label { font-size: var(--app-size-body); }
+.form-field__description, .form-field__message, .form-field__count { font-size: var(--app-size-meta); }
+.choice__input { accent-color: var(--color-primary); }
+/* Reconciliation (t31): the canvas draws field labels as normal-case Inter
+   14/500 ink — the shipped baseline uppercased them at micro size. */
+.form-field__label, .choice__label, .switch-field__label { color: var(--color-text); font-size: var(--app-size-body); font-weight: var(--font-weight-medium); letter-spacing: normal; text-transform: none; }
+/* Reconciliation (t31/31m): alert icon becomes a filled tone circle with a
+   white glyph; the container drops its currentColor border; body copy stays
+   ink while the title carries the tone. */
+.alert { border: 0; padding: 1rem 1.125rem; }
+.alert p { color: var(--color-text); }
+.alert h3 { font-size: var(--app-size-card); }
+.alert__content { gap: 0.25rem; }
+.alert__icon { border: 0; color: var(--color-text-inverse); font-size: 0.8125rem; height: 24px; width: 24px; }
+.alert--info .alert__icon { background: var(--color-info); }
+.alert--success .alert__icon { background: var(--color-success); }
+.alert--warning .alert__icon { background: var(--color-warning); }
+.alert--danger .alert__icon { background: var(--color-danger); }
+.switch-field__control { width: 52px; height: 30px; padding: 3px; }
+.switch-field__control span { width: 24px; height: 24px; }
+.switch-field__control[aria-checked="true"] span { transform: translateX(22px); }
+
+/* ---------- Navigation.css: stepper marker is 24px, current step is a raised chip ---------- */
+.progress-steps__marker { width: 24px; height: 24px; font-size: var(--app-size-micro); background: var(--color-surface); border: 2px solid var(--color-border-strong); }
+.progress-steps__item--completed .progress-steps__marker { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+.progress-steps__item--current .progress-steps__marker { background: var(--color-surface); border-color: var(--color-primary); color: var(--color-primary); }
+/* Reconciliation (t31): every step item carries the chip metrics — the
+   upcoming/completed items sit on a transparent border so the current chip
+   doesn't shift the row. */
+.progress-steps__item { align-items: center; border: 1px solid transparent; border-radius: var(--radius-lg); min-height: 44px; padding: 0.5rem 0.875rem; }
+.progress-steps__item--current { background: var(--color-surface); border-color: var(--color-primary); }
+.progress-steps__label { font-size: var(--app-size-body); }
+
+/* ---------- StatusBadge.css: tone pairs from the lock ---------- */
+/* Reconciliation (t31/31m): the mapping table's "Today" column records the
+   badge as min-height 32 with a 1px currentColor border and the canvas
+   paints it that way; the shipped baseline was 26px and borderless. The
+   reference wins on appearance. */
+.status-badge { border: 1px solid currentColor; font-size: var(--app-size-body); height: auto; min-height: 32px; padding: 4px 12px; }
+.status-badge--information { background: var(--color-info-soft); color: var(--color-info); }
+.status-badge--success     { background: var(--color-success-soft); color: var(--color-success); }
+.status-badge--warning     { background: var(--color-warning-soft); color: var(--color-warning); }
+.status-badge--danger      { background: var(--color-danger-soft); color: var(--color-danger); }
+.status-badge--neutral     { background: var(--color-neutral-soft); color: var(--color-neutral); }
+
+/* ---------- Accordion.css ---------- */
+.accordion__item { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.accordion__trigger[aria-expanded="true"] { background: var(--color-surface-mint); }
+.accordion__icon { background: var(--color-surface-mint); color: var(--color-action); }
+
+/* ---------- PublicNav.css / PublicFooter.css: chrome takes the page measure ---------- */
+.public-nav { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.public-nav__inner,
+.public-footer__inner { width: 100%; max-width: var(--content-width); margin-inline: auto; }
+.public-nav__brand { font-size: 1.25rem; }        /* 20 — --font-size-xl is 30 in the new ramp */
+.public-footer__wordmark { font-size: 1.375rem; }  /* 22 */
+@media (max-width: 560px) { .public-nav__brand { font-size: 1.125rem; } .public-footer__wordmark { font-size: 1.1875rem; } }
+.public-nav__links a[aria-current="page"] { background: var(--color-surface-mint); color: var(--color-action); border-radius: var(--radius-pill); }
+.public-footer { background: var(--color-footer); }
+.public-footer__wordmark span:last-child span:last-child { color: var(--color-surface-mint); }
+.public-footer__groups { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); }
+.public-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.public-footer__legal-link { display: inline-flex; align-items: center; min-height: 44px; color: rgb(255 255 255 / 94%); text-decoration: none; }
+@media (max-width: 860px) { .public-footer__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .public-footer__groups { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- PublicPages.css: the four new section patterns ---------- */
+.public-container { max-width: var(--content-width); }
+.public-hero--split .public-hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 2.5rem; }
+/* t30: subpage hero h1 is 80px; only the homepage carries the 92px hero
+   size (t29 29a H1-92 vs 30a-30f H1-80). */
+.public-hero--split h1 { font-size: 5rem; letter-spacing: -0.035em; line-height: 1.03; }
+.public-hero--home h1 { font-size: var(--font-size-hero); line-height: 1.02; }
+
+.public-section--band { background: var(--color-band); }
+.public-section--band h2, .public-section--band h3, .public-section--band p { color: var(--color-text-inverse); }
+.public-section--band .public-eyebrow { color: rgb(255 255 255 / 72%); }
+
+.public-section--scrim { position: relative; background: var(--color-scrim); padding: 0; }
+.public-section--scrim > .public-media::after { content: ""; position: absolute; inset: 0; background: var(--color-scrim); opacity: 0.32; }
+.public-section--scrim h2, .public-section--scrim p { color: var(--color-text-inverse); }
+
+.public-process--numerals { counter-reset: public-step; display: grid; gap: 1.5rem; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
+.public-process--numerals > li::before {
+  counter-increment: public-step;
+  content: "0" counter(public-step);
+  font-family: var(--font-heading); font-size: 6.5rem; font-weight: 700; line-height: 0.9;
+  color: transparent; -webkit-text-stroke: 1.5px var(--color-primary);
+}
+.public-media { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
+
+.public-card { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.public-pricing-item { align-items: center; border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); gap: 1.75rem; grid-template-columns: minmax(0, 1fr) auto; padding: 24px 26px; }
+.public-pricing-item__value { color: var(--color-action); font-family: var(--font-heading); font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-tight); line-height: 1.05; max-width: 22ch; text-align: right; }
+
+@media (max-width: 1024px) {
+  .public-hero--split h1 { font-size: 3.625rem; }
+  .public-process--numerals { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .public-hero--split .public-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .public-hero--split .public-media { order: -1; }
+  .public-hero--split h1 { font-size: 2.625rem; }
+  .public-process--numerals { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- Onboarding shell: NOT PublicNav ---------- */
+/* PublicNav always renders __links, Sign in, Start care and a mobile drawer, and .public-nav is a
+   three-column grid. The onboarding setup header is brand + Save and exit only, so it gets its own
+   class rather than borrowing one whose CSS assumes a structure the component cannot produce. */
+.onboarding-nav { position: sticky; top: 0; z-index: 50; background: var(--color-surface); border-bottom: 1px solid rgb(39 76 99 / 10%); padding-inline: clamp(1.25rem, 4vw, 2.5rem); padding-block: 0.625rem; }
+.onboarding-nav__inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; max-width: var(--content-width); margin-inline: auto; min-height: 44px; }
+.onboarding-nav__brand { display: flex; align-items: center; gap: 0.625rem; min-height: 44px; text-decoration: none; color: var(--color-text); }
+.onboarding-nav__wordmark { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; letter-spacing: var(--tracking-tight); }
+.onboarding-nav__actions { display: flex; align-items: center; gap: 0.75rem; }
+/* Reconciliation (t31): the brand mark and the unclassed "Provider setup"
+   micro-label inside __actions, read off the rendered reference. */
+.onboarding-nav__mark { border-radius: 11px; display: block; height: 32px; width: 32px; }
+.onboarding-nav__wordmark { align-items: baseline; display: inline-flex; gap: 0.3125rem; }
+.onboarding-nav__wordmark span:last-child { color: var(--color-primary); }
+.onboarding-nav__actions > span:first-child { color: var(--color-text-muted); font-size: 0.6875rem; font-weight: var(--font-weight-semibold); letter-spacing: 0.12em; text-transform: uppercase; }
+@media (max-width: 560px) { .onboarding-nav__wordmark { font-size: 1.125rem; } }
+
+/* ---------- PortalShell.css ---------- */
+@media (max-width: 1024px) { :root { --sidebar-width: var(--sidebar-rail-width); } }
+
+
+/* ------------------------------------------------------------------ */
+/* Reconciliation appendix — values read directly off the t29/t30      */
+/* reference (Plunge Care Repo Build.dc.html), not invented:           */
+/* media slot heights 440/360/420, cta band 72px step on ground.       */
+/* ------------------------------------------------------------------ */
+.public-media { background: var(--color-page); }
+.public-hero--split .public-media { height: 420px; }
+.public-hero--split .public-media--home { height: 440px; }
+.public-media--pricing { height: 420px; }
+.public-media--paired { height: 380px; }
+.public-hero__accent { color: var(--color-primary); }
+/* Scrim bands are full-bleed (t29 29a / t30 30a·30c): edge-to-edge photo,
+   overlay at .32, left-aligned content on the 1280 measure. The homepage
+   scrim is 360/240; subpage scrims are 340/230. */
+.public-media--scrim { border-radius: 0; height: 340px; width: 100%; }
+section[aria-label="Provider review assurance"] .public-media--scrim { height: 360px; }
+/* Absolute overlay: the gutter rides on the container's own padding, and
+   the max-width widens by the same amount so the content measure stays the
+   pure 1280, exactly as the reference's wrapper + container pair resolves. */
+.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: center; padding: 40px clamp(1.25rem, 4vw, 2.5rem); max-width: calc(var(--content-width) + 2 * clamp(1.25rem, 4vw, 2.5rem)); }
+.public-section--scrim .public-container > div { max-width: 46ch; }
+.public-section--scrim h2 { font-size: var(--font-size-3xl); line-height: 1.05; margin: 0; }
+.public-section--scrim p { color: rgb(255 255 255 / 90%); font-size: var(--font-size-lg); margin: 12px 0 0; }
+/* Band sections carry section headers and numeral processes in t30 — white
+   type on the band ground, numerals stroked white at 70%. */
+.public-section--band .public-eyebrow { color: rgb(255 255 255 / 72%); }
+.public-section--band .public-section__header h2 { color: var(--color-text-inverse); }
+.public-section--band .public-section__header p:not(.public-eyebrow) { color: rgb(255 255 255 / 88%); }
+.public-section--band .public-process h3 { color: var(--color-text-inverse); }
+.public-section--band .public-process p { color: rgb(255 255 255 / 88%); }
+.public-section--band .public-process--numerals > li::before { -webkit-text-stroke: 1.5px rgb(255 255 255 / 70%); }
+.public-section--band .public-grid article h2 { font-size: var(--font-size-2xl); letter-spacing: var(--tracking-tight); line-height: 1.08; }
+.public-section--band .public-grid article p:not(.public-eyebrow) { color: rgb(255 255 255 / 88%); font-size: var(--font-size-lg); }
+/* Closing CTA — no new class ships (EXPORT-RECEIPT #4): the mint card is
+   dropped and the section carries the treatment, hooked on the id the page
+   already renders. */
+.public-container > div:has(> div > #final-cta-title) {
+  align-items: center;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#final-cta-title {
+  font-size: var(--font-size-5xl);
+  letter-spacing: -0.03em;
+  line-height: 1.03;
+  margin: 10px 0 0;
+}
+div:has(> #final-cta-title) > p:last-child {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lede);
+  margin: 14px 0 0;
+  max-width: 56ch;
+}
+@media (max-width: 768px) {
+  .public-container > div:has(> div > #final-cta-title) { grid-template-columns: minmax(0, 1fr); }
+  #final-cta-title { font-size: 2.375rem; }
+}
+
+/* The nav's grid moves onto __inner so the wrapper carries the measure and
+   the original three-column layout is preserved (reconciliation, not a new
+   pattern: same tracks the component always had). */
+.public-nav { display: block; }
+
+.public-nav__inner {
+  align-items: center;
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: auto 1fr auto;
+}
+
+/* Values read off the rendered t29 reference (not invented): eyebrow micro
+   treatment, section rhythm, media-slot look, hero proof figures. */
+.public-eyebrow {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.public-section { background: var(--color-page); padding-block: 72px; }
+.public-section--surface { background: var(--color-surface); }
+.public-hero { background: var(--color-surface); padding-block: 56px; }
+.public-section--scrim,
+.public-section--band { padding-block: 0; }
+.public-section--band { padding-block: 64px; }
+
+.public-media {
+  align-items: center;
+  border: 1.5px dashed var(--color-border-strong);
+  color: var(--color-text-muted);
+  display: flex;
+  justify-content: center;
+}
+
+.public-media__caption {
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  max-width: 32ch;
+  padding: 16px;
+  text-align: center;
+}
+
+.public-hero__figures {
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 36px;
+  padding-top: 20px;
+}
+
+.public-hero__figures > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.public-hero__figures strong {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.public-hero__figures > span > span {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* Keep the scrim and band grounds after the default-section rule above. */
+.public-section--scrim { background: var(--color-scrim); }
+/* The scrim band is the one full-bleed section — the gutter rule below must
+   not inset its photo. Its overlay container carries the 40px itself. */
+.public-section--scrim { padding: 0; }
+.public-section--band { background: var(--color-band); }
+
+/* The lock's page gutter (public 40/28/20) lives on the section; the
+   container is the pure 1280 measure, as the reference builds it. The scrim
+   band is exempt — it bleeds edge to edge. */
+.public-hero,
+.public-section:not(.public-section--scrim) {
+  padding-inline: 40px;
+}
+
+.public-container {
+  padding-inline: 0;
+}
+
+@media (max-width: 1024px) {
+  .public-hero,
+  .public-section:not(.public-section--scrim) {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .public-hero,
+  .public-section:not(.public-section--scrim) {
+    padding-inline: 20px;
+  }
+}
+
+/* (nav wordmark size now ships in the delta) */
+
+.public-footer__wordmark {
+  align-items: center;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  display: inline-flex;
+  gap: 10px;
+  padding: 12px 18px;
+  width: fit-content;
+}
+
+.public-footer__wordmark > span:last-child {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+@media (max-width: 720px) {
+  .public-hero--split .public-media { height: 210px; }
+  .public-hero--split .public-media--home { height: 220px; }
+  .public-media--scrim { height: 230px; }
+  section[aria-label="Provider review assurance"] .public-media--scrim { height: 240px; }
+  .public-media--pricing { height: 240px; }
+  .public-media--paired { height: 230px; }
+}
+
+/* ------------------------------------------------------------------ */
+/* Fidelity pass — the exact public type ramp, weights, and colors as  */
+/* the reference renders them (29a / 30a-30g). Values are read off the */
+/* rendered frames, not re-derived. This block loads last and wins.    */
+/* ------------------------------------------------------------------ */
+/* Eyebrows: 13px / 600 / muted / .1em uppercase everywhere. The
+   .public-section__header p rule used to out-specify the class and
+   inflate them to 19px. */
+.public-eyebrow,
+.public-section__header .public-eyebrow,
+.public-hero .public-eyebrow {
+  color: var(--color-text-muted);
+  font-family: var(--font-body);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  line-height: var(--line-height-base);
+  text-transform: uppercase;
+}
+.public-card .public-eyebrow,
+.public-section--band .public-grid article .public-eyebrow {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  letter-spacing: var(--tracking-wide);
+}
+.public-section--band .public-eyebrow,
+.public-section--band .public-grid article .public-eyebrow,
+.public-section--band .public-section__header .public-eyebrow { color: rgb(255 255 255 / 72%); }
+
+/* Section headers: 62/600 tight h2, 21px muted lede. */
+.public-section__header h2 {
+  color: var(--color-text);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.public-section--band .public-section__header h2 { color: var(--color-text-inverse); }
+.public-section__header p:not(.public-eyebrow),
+.public-lede,
+.public-hero__content > p:not(.public-eyebrow) {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-lede);
+}
+.public-hero__content > p:not(.public-eyebrow) { max-width: 54ch; }
+.public-section--band .public-section__header p:not(.public-eyebrow) { color: rgb(255 255 255 / 88%); }
+
+/* Card-scale titles: 30/600 snug; 17px body; 17/600 accent links. */
+.public-card h2,
+.public-card h3,
+.public-process li h3,
+.public-faq-group .accordion__trigger {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.15;
+}
+.public-note h2,
+.public-note h3,
+.public-pricing-item h2,
+.public-pricing-item h3 {
+  color: var(--color-text);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: normal;
+  line-height: 1.15;
+}
+.public-section--band .public-process li h3 { color: var(--color-text-inverse); }
+.public-card p:not(.public-eyebrow),
+.public-process li p,
+.public-pricing-item div p {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-md);
+}
+.public-note p { color: var(--color-text); font-size: var(--font-size-md); }
+.public-card__link { font-size: var(--font-size-md); }
+.public-faq-group h2 {
+  color: var(--color-text);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+}
+
+/* Accordion triggers render at the card-title size on public surfaces. */
+.accordion__trigger { color: var(--color-text); font-size: var(--font-size-xl); letter-spacing: var(--tracking-snug); }
+.accordion__panel p { color: var(--color-text-muted); font-size: var(--font-size-md); }
+
+/* Public button scale: md is 16, lg is 18 on a 52px control. The app
+   surfaces keep the 14px ramp. */
+.public-page .button--md,
+.public-nav .button--md,
+.public-footer .button--md { font-size: var(--font-size-sm); }
+.public-page .button--lg,
+.public-nav .button--lg { font-size: 1.125rem; min-height: 52px; padding: 0 24px; }
+
+/* The pasted delta names --color-surface-mint for the footer wordmark
+   accent, but the rendered reference paints it the brand accent #0FA6C0
+   (29a/30a-g footers). The reference wins on appearance. */
+.public-footer__wordmark span:last-child span:last-child { color: var(--color-primary); }
+
+/* Nav secondary action: white chip, accent label, card shadow. */
+.public-nav__actions .button--secondary {
+  border-color: transparent;
+  box-shadow: var(--shadow-card);
+  color: var(--color-primary);
+}
+
+/* Production photography in a drop-in slot: cover-fit portrait, face kept
+   in frame, and a soft accent-to-scrim wash so the photo blends into the
+   locked palette instead of sitting on top of it. */
+.public-media--photo { border: 0; }
+.public-media--photo img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 22%;
+  width: 100%;
+}
+.public-media--photo:not(.public-media--scrim)::after {
+  background: linear-gradient(160deg, rgb(15 166 192 / 10%), rgb(69 117 146 / 22%));
+  content: "";
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+/* 404 routing card (30g): 62/600 h1, 21px muted lede on a 56ch measure. */
+.public-not-found h1 {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  margin: 0;
+}
+.public-not-found .public-card > p { color: var(--color-text-muted); font-size: var(--font-size-lede); margin: 0; max-width: 56ch; }
+
+/* Homepage pricing rows (29a): white tiles, 17/600 ink label, 17 muted
+   value, info-tinted safeguard note. */
+.public-price-list { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.public-price-row {
+  align-items: baseline;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+.public-price-row > span:first-child { color: var(--color-text); font-size: var(--font-size-md); font-weight: var(--font-weight-semibold); }
+.public-price-row > span:last-child { color: var(--color-text-muted); font-size: var(--font-size-md); text-align: right; }

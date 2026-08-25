@@ -333,7 +333,7 @@ describe("Phase 2 shared UI behavior", () => {
     );
 
     expect(screen.getByText("Submitted")).toHaveAttribute("data-tone", "information");
-    expect(screen.getByText("Pending Review")).toHaveAttribute("data-tone", "warning");
+    expect(screen.getByText("Pending Review")).toHaveAttribute("data-tone", "information");
     expect(screen.getByText("Payment Required")).toHaveAttribute("data-tone", "warning");
     expect(screen.getByText("Payment Required")).not.toHaveAttribute("data-tone", "danger");
     expect(screen.getByText("Approved")).toHaveAttribute("data-tone", "success");

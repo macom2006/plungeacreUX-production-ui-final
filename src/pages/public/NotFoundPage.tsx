@@ -13,6 +13,24 @@ export function NotFoundPage() {
             <p>
               The public Plunge Care page may have moved, or the address may be incomplete.
             </p>
+            {/* t30 30g: the routing card lists destinations with their
+                routes rather than an apology paragraph. */}
+            <div className="public-not-found__routes">
+              {(
+                [
+                  ["Home", publicRoutes.home],
+                  ["Services", publicRoutes.services],
+                  ["For Providers", publicRoutes.forProviders],
+                  ["Pricing", publicRoutes.pricing],
+                  ["FAQ", publicRoutes.faq],
+                ] as const
+              ).map(([label, href]) => (
+                <a className="public-not-found__route" href={href} key={href}>
+                  {label}
+                  <span aria-hidden="true">{href}</span>
+                </a>
+              ))}
+            </div>
             <div className="public-actions">
               <LinkButton href={publicRoutes.home}>Go home</LinkButton>
               <LinkButton href={publicRoutes.services} variant="secondary">View services</LinkButton>

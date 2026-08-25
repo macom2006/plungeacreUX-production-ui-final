@@ -286,7 +286,7 @@ export const licenseStatusLabels: Record<LicenseStatus, string> = {
 
 export const licenseStatusTone: Record<LicenseStatus, StatusBadgeTone> = {
   expired: "neutral",
-  pending: "warning",
+  pending: "information", // settled by CODE-CHANGES: amber means the user must act
   rejected: "danger",
   verified: "success",
 };
@@ -300,9 +300,10 @@ export interface ProviderLicenseRow {
 }
 
 export const providerLicenses: ProviderLicenseRow[] = [
-  { expires: "Mar 31, 2027", id: "lic-tx", number: "TX-449021", state: "Texas", status: "verified" },
-  { expires: "Jan 31, 2027", id: "lic-la", number: "LA-118837", state: "Louisiana", status: "verified" },
-  { expires: "Oct 7, 2026", id: "lic-nm", number: "NM-77410", state: "New Mexico", status: "pending" },
+  { expires: "14 Mar 2028", id: "lic-tx", number: "MD-TX-118402", state: "Texas", status: "verified" },
+  { expires: "30 Jun 2027", id: "lic-la", number: "MD-LA-55217", state: "Louisiana", status: "pending" },
+  { expires: "6 Oct 2026", id: "lic-nm", number: "MD-NM-90813", state: "New Mexico", status: "expired" },
+  { expires: "2 Feb 2029", id: "lic-ar", number: "MD-AR-20776", state: "Arkansas", status: "rejected" },
 ];
 
 export const providerSettingsFixture = {

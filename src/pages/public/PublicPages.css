@@ -53,7 +53,7 @@
   color: var(--color-brand-navy);
   font-family: var(--font-heading);
   font-size: var(--font-size-3xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
 
@@ -229,7 +229,7 @@
 
 .public-visual__panel strong {
   font-family: var(--font-heading);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
 }
 
 .public-visual__panel p {
@@ -317,7 +317,7 @@
   color: var(--color-brand-navy);
   font-family: var(--font-heading);
   font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
 }
 
@@ -426,7 +426,7 @@
   color: var(--color-brand-navy);
   font-family: var(--font-heading);
   font-size: var(--font-size-xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
 }
 
 .public-note {
@@ -471,13 +471,141 @@
   color: var(--color-brand-navy);
   font-family: var(--font-heading);
   font-size: var(--font-size-2xl);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-tight);
   margin: 0;
 }
 
 .public-not-found {
   min-height: 58vh;
+}
+
+/* t30 30d: FAQ topic rail — a design addition for cross-group navigation;
+   pill links jump to the existing faq-category anchors. */
+.public-faq-layout {
+  align-items: start;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+.public-faq-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  position: sticky;
+  top: 92px;
+}
+
+.public-faq-rail a {
+  align-items: center;
+  border-radius: var(--radius-pill);
+  color: var(--color-text);
+  display: flex;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
+  min-height: 44px;
+  padding: 0 14px;
+  text-decoration: none;
+}
+
+.public-faq-rail a:hover,
+.public-faq-rail a:focus-visible {
+  background: var(--color-info-soft);
+  color: var(--color-primary);
+}
+
+/* t30 30d: the still-stuck band's copy/action grid and 48px heading. */
+.public-band-cta {
+  align-items: center;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.public-band-cta h2 {
+  color: var(--color-text-inverse);
+  font-family: var(--font-heading);
+  font-size: 3rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.06;
+  margin: 10px 0 0;
+}
+
+.public-band-cta > div > p:not(.public-eyebrow) {
+  color: rgb(255 255 255 / 88%);
+  font-size: var(--font-size-lg);
+  margin: 12px 0 0;
+}
+
+@media (max-width: 720px) {
+  .public-band-cta {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .public-band-cta h2 {
+    font-size: var(--font-size-2xl);
+  }
+}
+
+/* t30 30b: the provider FAQ accordion pairs with a photo slot. */
+.public-media-split {
+  align-items: start;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+/* t30 30g: the 404 is a routing card — destinations listed with their
+   routes rather than an apology paragraph. */
+.public-not-found .public-card {
+  gap: var(--space-4);
+  max-width: 720px;
+  padding: var(--space-8);
+}
+
+.public-not-found__routes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.public-not-found__route {
+  align-items: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  color: var(--color-text);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-3);
+  justify-content: space-between;
+  min-height: 52px;
+  padding: 10px 16px;
+  text-decoration: none;
+}
+
+.public-not-found__route > span {
+  color: var(--color-text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+}
+
+@media (max-width: 900px) {
+  .public-faq-layout,
+  .public-media-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .public-faq-rail {
+    flex-direction: row;
+    flex-wrap: wrap;
+    position: static;
+  }
 }
 
 @media (max-width: 1024px) {

@@ -1,8 +1,11 @@
+import forPatientsPortalUserUrl from "../../assets/for-patients-portal-user.jpg";
+import forProvidersHeroUrl from "../../assets/for-providers-hero.jpg";
 import { LinkButton, Accordion } from "../../components/ui";
 import {
   careProcessSteps,
   faqItems,
   marketplaceHighlights,
+  pricingItems,
   publicCtas,
   serviceCategories,
 } from "../../lib/publicContent";
@@ -34,9 +37,31 @@ export function HomePage() {
         )}
         eyebrow="Online Care Marketplace"
         lede="Begin online, receive licensed provider review, and follow clear next steps with transparent payment timing."
-        title="Modern Telehealth Care, Made Simple."
+        title={(
+          <>
+            Modern Telehealth Care,{" "}
+            <br />
+            <span className="public-hero__accent">Made Simple.</span>
+          </>
+        )}
+        figures={(
+          <>
+            <span>
+              <strong>$65</strong>
+              <span>flat open-practice first visit</span>
+            </span>
+            <span>
+              <strong>No charge</strong>
+              <span>until provider review</span>
+            </span>
+            <span>
+              <strong>Licensed</strong>
+              <span>providers in your state</span>
+            </span>
+          </>
+        )}
         visual="home"
-        visualLabel="Illustration of online care requests, licensed provider review, and clear next steps"
+        visualLabel="Hero photo — patient starting a care request at home"
       />
 
       <section className="public-section" aria-labelledby="positioning-title">
@@ -81,15 +106,31 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="public-section" aria-labelledby="process-title">
+      {/* DESIGN LOCK t29: the design requires one full-bleed scrim band per
+          page; the repo had no scrim section. Copy below is the reference's —
+          the two strings are NEW (no publicContent source) and are flagged in
+          the summary for a ruling. */}
+      <section aria-label="Provider review assurance" className="public-section public-section--scrim">
+        <div aria-hidden="true" className="public-media public-media--scrim public-media--photo">
+          <img alt="" src={forProvidersHeroUrl} />
+        </div>
+        <div className="public-container">
+          <div>
+            <h2>Reviewed by a Licensed Provider in Your State</h2>
+            <p>Submitting a request does not guarantee approval, treatment, or a prescription.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="public-section public-section--surface" aria-labelledby="process-title">
         <div className="public-container">
           <SectionHeader
             eyebrow="How It Works"
             id="process-title"
-            lede="Share your care needs, receive provider review, and follow clear next steps. Submitting a request does not guarantee approval, treatment, or a prescription."
+            lede="Share your care needs, receive provider review, and follow clear next steps."
             title="A Trustworthy Path from Request to Review"
           />
-          <ol className="public-process">
+          <ol className="public-process public-process--numerals">
             {careProcessSteps.map((step) => (
               <li key={step.title}>
                 <h3>{step.title}</h3>
@@ -100,9 +141,9 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="public-section public-section--mint" aria-labelledby="patient-value-title">
+      <section className="public-section public-section--band" aria-labelledby="patient-value-title">
         <div className="public-container public-grid public-grid--two">
-          <article className="public-card">
+          <article>
             <p className="public-eyebrow">Patients</p>
             <h2 id="patient-value-title">Convenience With Provider Review at the Center</h2>
             <p>
@@ -112,7 +153,7 @@ export function HomePage() {
               Review services
             </LinkButton>
           </article>
-          <article className="public-card public-card--navy">
+          <article>
             <p className="public-eyebrow">Providers</p>
             <h2>Participate in a Modern Care Marketplace</h2>
             <p>
@@ -125,20 +166,35 @@ export function HomePage() {
         </div>
       </section>
 
+      {/* 29a: pricingItems verbatim as white rows beside a paired photo;
+          the Laboratory Safeguard note keeps its exact string. */}
       <section className="public-section" aria-labelledby="pricing-preview-title">
-        <div className="public-container public-grid public-grid--two">
-          <div>
-            <SectionHeader
-              eyebrow="Pricing"
-              id="pricing-preview-title"
-              lede="Applicable charges are shown before payment. Laboratory requests preserve the required pre-review safeguard."
-              title="Pricing Clarity Before Applicable Payment Steps"
-            />
-            <LinkButton href={publicRoutes.pricing}>{publicCtas.seePricing.label}</LinkButton>
-          </div>
-          <div className="public-note" aria-labelledby="lab-note-title">
-            <h3 id="lab-note-title">Laboratory Safeguard</h3>
-            <p>No charge until provider review.</p>
+        <div className="public-container">
+          <SectionHeader
+            eyebrow="Pricing"
+            id="pricing-preview-title"
+            lede="Applicable charges are shown before payment. Laboratory requests preserve the required pre-review safeguard."
+            title="Pricing Clarity Before Applicable Payment Steps"
+          />
+          <div className="public-media-split">
+            <div className="public-price-list">
+              {pricingItems.map((item) => (
+                <div className="public-price-row" key={item.label}>
+                  <span>{item.label}</span>
+                  <span>{item.value}</span>
+                </div>
+              ))}
+              <div className="public-note public-note--info" aria-labelledby="lab-note-title">
+                <h3 id="lab-note-title">Laboratory Safeguard</h3>
+                <p>No charge until provider review.</p>
+              </div>
+              <div className="public-actions">
+                <LinkButton href={publicRoutes.pricing}>{publicCtas.seePricing.label}</LinkButton>
+              </div>
+            </div>
+            <div aria-hidden="true" className="public-media public-media--pricing public-media--photo">
+              <img alt="" src={forPatientsPortalUserUrl} />
+            </div>
           </div>
         </div>
       </section>
@@ -162,15 +218,17 @@ export function HomePage() {
 
       <section className="public-section" aria-labelledby="final-cta-title">
         <div className="public-container">
-          <div className="public-card public-card--mint">
-            <p className="public-eyebrow">Next Step</p>
-            <h2 id="final-cta-title">Ready to Understand Your Options?</h2>
-            <p>
-              Review service categories, pricing timing, and common questions before beginning the secure care path.
-            </p>
+          <div>
+            <div>
+              <p className="public-eyebrow">Next Step</p>
+              <h2 id="final-cta-title">Ready to Understand Your Options?</h2>
+              <p>
+                Review service categories, pricing timing, and common questions before beginning the secure care path.
+              </p>
+            </div>
             <div className="public-actions">
-              <LinkButton href={publicCtas.startCare.href}>{publicCtas.startCare.label}</LinkButton>
-              <LinkButton href={publicRoutes.services} variant="secondary">Explore first</LinkButton>
+              <LinkButton href={publicCtas.startCare.href} size="lg">{publicCtas.startCare.label}</LinkButton>
+              <LinkButton href={publicRoutes.services} size="lg" variant="secondary">Explore first</LinkButton>
             </div>
           </div>
         </div>
