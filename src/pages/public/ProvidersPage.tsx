@@ -37,8 +37,30 @@ export function ProvidersPage() {
           </>
         )}
         eyebrow="For Providers"
+        figures={(
+          <>
+            <span>
+              <strong>Provider-led</strong>
+              <span>clinical decisions</span>
+            </span>
+            <span>
+              <strong>Per state</strong>
+              <span>licence verification</span>
+            </span>
+            <span>
+              <strong>W-9</strong>
+              <span>requested at participation</span>
+            </span>
+          </>
+        )}
         lede="Plunge Care is an online care marketplace built around licensed provider review, patient convenience, and clear participation expectations."
-        title="Provider Participation, Presented Clearly"
+        title={(
+          <>
+            Provider Participation,{" "}
+            <br />
+            <span className="public-hero__accent">Presented Clearly</span>
+          </>
+        )}
         visual="providers"
         visualLabel="Illustration of provider marketplace participation and provider-led review"
       />
@@ -62,7 +84,9 @@ export function ProvidersPage() {
         </div>
       </section>
 
-      <section className="public-section public-section--surface" aria-labelledby="joining-title">
+      {/* t30 30b: joiningSteps sit on the band as stroked numerals, so
+          Providers reads denser than Services. */}
+      <section className="public-section public-section--band" aria-labelledby="joining-title">
         <div className="public-container">
           <SectionHeader
             eyebrow="Joining Process"
@@ -70,7 +94,7 @@ export function ProvidersPage() {
             lede="The exact participation steps may depend on provider qualifications, licensure, and requested documentation."
             title="What Provider Participation Can Involve"
           />
-          <ol className="public-process">
+          <ol className="public-process public-process--numerals">
             {joiningSteps.map((step) => (
               <li key={step.title}>
                 <h3>{step.title}</h3>
@@ -81,7 +105,7 @@ export function ProvidersPage() {
         </div>
       </section>
 
-      <section className="public-section" aria-labelledby="provider-faq-title">
+      <section className="public-section public-section--surface" aria-labelledby="provider-faq-title">
         <div className="public-container">
           <SectionHeader
             eyebrow="Provider FAQ"
@@ -89,7 +113,20 @@ export function ProvidersPage() {
             lede="Common questions for providers considering Plunge Care."
             title="Provider Questions"
           />
-          <Accordion defaultOpenIds={[providerFaqs[0]?.id ?? ""]} items={providerFaqs} />
+          {/* t30 30b: the accordion pairs with a photo slot instead of
+              standing alone. */}
+          <div className="public-media-split">
+            <div>
+              <Accordion defaultOpenIds={[providerFaqs[0]?.id ?? ""]} items={providerFaqs} />
+            </div>
+            <div
+              aria-label="Photo — clinician answering provider questions"
+              className="public-media public-media--paired"
+              role="img"
+            >
+              <span className="public-media__caption">Paired photo — clinician answering provider questions</span>
+            </div>
+          </div>
         </div>
       </section>
     </PublicPageShell>

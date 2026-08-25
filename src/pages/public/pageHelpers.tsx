@@ -15,8 +15,6 @@ interface PageHeroProps {
   figures?: ReactNode;
   lede: string;
   title: ReactNode;
-  /** DESIGN LOCK: adds public-hero--split (asymmetric two-column hero). */
-  variant?: "split";
   visual?: HeroVisualVariant;
   visualLabel?: string;
 }
@@ -38,11 +36,13 @@ export function PublicPageShell({ children, pathname }: PublicPageShellProps) {
   );
 }
 
-export function PageHero({ actions, eyebrow, figures, lede, title, variant, visual = "home", visualLabel }: PageHeroProps) {
+export function PageHero({ actions, eyebrow, figures, lede, title, visual = "home", visualLabel }: PageHeroProps) {
+  // t30: every public hero is the split treatment (30a-30f all render
+  // public-hero--split), so the modifier is no longer optional.
   return (
     <section
       aria-labelledby="page-title"
-      className={variant === "split" ? "public-hero public-hero--split" : "public-hero"}
+      className={visual === "home" ? "public-hero public-hero--split public-hero--home" : "public-hero public-hero--split"}
     >
       <div className="public-container public-hero__grid">
         <div className="public-hero__content">
@@ -76,12 +76,13 @@ interface HeroVisualProps {
   variant: HeroVisualVariant;
 }
 
-export function HeroVisual({ label }: HeroVisualProps) {
+export function HeroVisual({ label, variant }: HeroVisualProps) {
   // DESIGN LOCK / CODE-CHANGES: the CSS illustration card stack is replaced by
   // a public-media slot until photography exists; the slot names its subject
-  // visibly, as the reference renders.
+  // visibly, as the reference renders. The homepage slot is 440/220; every
+  // other hero slot is 420/210 (t29 29a vs t30 30a-30f).
   return (
-    <div className="public-media" role="img" aria-label={label}>
+    <div className={variant === "home" ? "public-media public-media--home" : "public-media"} role="img" aria-label={label}>
       <span className="public-media__caption">{label}</span>
     </div>
   );

@@ -96,7 +96,10 @@ a:hover { color: var(--color-action-hover); }
 /* ---------- PublicPages.css: the four new section patterns ---------- */
 .public-container { max-width: var(--content-width); }
 .public-hero--split .public-hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 2.5rem; }
-.public-hero--split h1 { font-size: var(--font-size-hero); letter-spacing: -0.035em; line-height: 1.02; }
+/* t30: subpage hero h1 is 80px; only the homepage carries the 92px hero
+   size (t29 29a H1-92 vs 30a-30f H1-80). */
+.public-hero--split h1 { font-size: 5rem; letter-spacing: -0.035em; line-height: 1.03; }
+.public-hero--home h1 { font-size: var(--font-size-hero); line-height: 1.02; }
 
 .public-section--band { background: var(--color-band); }
 .public-section--band h2, .public-section--band h3, .public-section--band p { color: var(--color-text-inverse); }
@@ -104,10 +107,9 @@ a:hover { color: var(--color-action-hover); }
 
 .public-section--scrim { position: relative; background: var(--color-scrim); padding: 0; }
 .public-section--scrim > .public-media::after { content: ""; position: absolute; inset: 0; background: var(--color-scrim); opacity: 0.32; }
-.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
 .public-section--scrim h2, .public-section--scrim p { color: var(--color-text-inverse); }
 
-.public-process--numerals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.public-process--numerals { display: grid; gap: 1.5rem; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; }
 .public-process--numerals > li::before {
   content: "0" counter(list-item);
   font-family: var(--font-heading); font-size: 6.5rem; font-weight: 700; line-height: 0.9;
@@ -116,18 +118,18 @@ a:hover { color: var(--color-action-hover); }
 .public-media { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
 
 .public-card { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
-.public-pricing-item { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
-.public-pricing-item__value { font-family: var(--font-heading); font-size: var(--font-size-2xl); color: var(--color-action); }
+.public-pricing-item { align-items: center; border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); gap: 1.75rem; grid-template-columns: minmax(0, 1fr) auto; padding: 24px 26px; }
+.public-pricing-item__value { color: var(--color-action); font-family: var(--font-heading); font-size: var(--font-size-2xl); font-weight: var(--font-weight-semibold); letter-spacing: var(--tracking-tight); line-height: 1.05; max-width: 22ch; text-align: right; }
 
 @media (max-width: 1024px) {
   .public-hero--split h1 { font-size: 3.625rem; }
-  .public-process--numerals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .public-process--numerals { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 768px) {
   .public-hero--split .public-hero__grid { grid-template-columns: minmax(0, 1fr); }
   .public-hero--split .public-media { order: -1; }
   .public-hero--split h1 { font-size: 2.625rem; }
-  .public-process--numerals { grid-template-columns: minmax(0, 1fr); }
+  .public-process--numerals { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ---------- Onboarding shell: NOT PublicNav ---------- */
@@ -157,14 +159,33 @@ a:hover { color: var(--color-action-hover); }
 /* media slot heights 440/360/420, cta band 72px step on ground.       */
 /* ------------------------------------------------------------------ */
 .public-media { background: var(--color-page); }
-.public-hero--split .public-media { height: 440px; }
-.public-media--scrim { height: 360px; border-radius: var(--radius-xl); }
+.public-hero--split .public-media { height: 420px; }
+.public-hero--split .public-media--home { height: 440px; }
 .public-media--pricing { height: 420px; }
+.public-media--paired { height: 380px; }
 .public-hero__accent { color: var(--color-primary); }
-.public-section--scrim { padding: 40px; }
-.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
+/* Scrim bands are full-bleed (t29 29a / t30 30a·30c): edge-to-edge photo,
+   overlay at .32, left-aligned content on the 1280 measure. The homepage
+   scrim is 360/240; subpage scrims are 340/230. */
+.public-media--scrim { border-radius: 0; height: 340px; width: 100%; }
+section[aria-label="Provider review assurance"] .public-media--scrim { height: 360px; }
+/* Absolute overlay: the gutter rides on the container's own padding, and
+   the max-width widens by the same amount so the content measure stays the
+   pure 1280, exactly as the reference's wrapper + container pair resolves. */
+.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: center; padding: 40px clamp(1.25rem, 4vw, 2.5rem); max-width: calc(var(--content-width) + 2 * clamp(1.25rem, 4vw, 2.5rem)); }
+.public-section--scrim .public-container > div { max-width: 46ch; }
 .public-section--scrim h2 { font-size: var(--font-size-3xl); line-height: 1.05; margin: 0; }
 .public-section--scrim p { color: rgb(255 255 255 / 90%); font-size: var(--font-size-lg); margin: 12px 0 0; }
+/* Band sections carry section headers and numeral processes in t30 — white
+   type on the band ground, numerals stroked white at 70%. */
+.public-section--band .public-eyebrow { color: rgb(255 255 255 / 72%); }
+.public-section--band .public-section__header h2 { color: var(--color-text-inverse); }
+.public-section--band .public-section__header p:not(.public-eyebrow) { color: rgb(255 255 255 / 88%); }
+.public-section--band .public-process h3 { color: var(--color-text-inverse); }
+.public-section--band .public-process p { color: rgb(255 255 255 / 88%); }
+.public-section--band .public-process--numerals > li::before { -webkit-text-stroke: 1.5px rgb(255 255 255 / 70%); }
+.public-section--band .public-grid article h2 { font-size: var(--font-size-2xl); letter-spacing: var(--tracking-tight); line-height: 1.08; }
+.public-section--band .public-grid article p { color: rgb(255 255 255 / 88%); font-size: var(--font-size-lg); }
 /* Closing CTA — no new class ships (EXPORT-RECEIPT #4): the mint card is
    dropped and the section carries the treatment, hooked on the id the page
    already renders. */
@@ -215,7 +236,7 @@ div:has(> #final-cta-title) > p:last-child {
 
 .public-section { background: var(--color-page); padding-block: 72px; }
 .public-section--surface { background: var(--color-surface); }
-.public-hero { background: var(--color-surface); padding-block: 64px; }
+.public-hero { background: var(--color-surface); padding-block: 56px; }
 .public-section--scrim,
 .public-section--band { padding-block: 0; }
 .public-section--band { padding-block: 64px; }
@@ -269,12 +290,16 @@ div:has(> #final-cta-title) > p:last-child {
 
 /* Keep the scrim and band grounds after the default-section rule above. */
 .public-section--scrim { background: var(--color-scrim); }
+/* The scrim band is the one full-bleed section — the gutter rule below must
+   not inset its photo. Its overlay container carries the 40px itself. */
+.public-section--scrim { padding: 0; }
 .public-section--band { background: var(--color-band); }
 
 /* The lock's page gutter (public 40/28/20) lives on the section; the
-   container is the pure 1280 measure, as the reference builds it. */
+   container is the pure 1280 measure, as the reference builds it. The scrim
+   band is exempt — it bleeds edge to edge. */
 .public-hero,
-.public-section {
+.public-section:not(.public-section--scrim) {
   padding-inline: 40px;
 }
 
@@ -284,14 +309,14 @@ div:has(> #final-cta-title) > p:last-child {
 
 @media (max-width: 1024px) {
   .public-hero,
-  .public-section {
+  .public-section:not(.public-section--scrim) {
     padding-inline: 28px;
   }
 }
 
 @media (max-width: 768px) {
   .public-hero,
-  .public-section {
+  .public-section:not(.public-section--scrim) {
     padding-inline: 20px;
   }
 }
@@ -316,4 +341,11 @@ div:has(> #final-cta-title) > p:last-child {
   font-weight: var(--font-weight-semibold);
   letter-spacing: var(--tracking-tight);
 }
-
+@media (max-width: 720px) {
+  .public-hero--split .public-media { height: 210px; }
+  .public-hero--split .public-media--home { height: 220px; }
+  .public-media--scrim { height: 230px; }
+  section[aria-label="Provider review assurance"] .public-media--scrim { height: 240px; }
+  .public-media--pricing { height: 240px; }
+  .public-media--paired { height: 230px; }
+}

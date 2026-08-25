@@ -13,7 +13,13 @@ const pageContent = {
       "Secure sign-in for Plunge Care patients and providers is being prepared. You can still review services, pricing, and common questions.",
     primaryLink: publicRoutes.faq,
     primaryLabel: "Read FAQ",
-    title: "Secure Sign-In Is Being Prepared.",
+    title: (
+      <>
+        Secure Sign-In Is{" "}
+        <br />
+        <span className="public-hero__accent">Being Prepared.</span>
+      </>
+    ),
   },
   [temporaryRoutes.startCare]: {
     eyebrow: "Start Care",
@@ -21,7 +27,13 @@ const pageContent = {
       "The secure care entry point is being prepared. In the meantime, you can review care categories, pricing timing, and what happens after provider review.",
     primaryLink: publicRoutes.services,
     primaryLabel: "Explore services",
-    title: "Start Care Access Is Being Prepared.",
+    title: (
+      <>
+        Start Care Access Is{" "}
+        <br />
+        <span className="public-hero__accent">Being Prepared.</span>
+      </>
+    ),
   },
 } as const;
 
@@ -48,7 +60,7 @@ export function TemporaryAccessPage({ pathname }: TemporaryAccessPageProps) {
         visualLabel="Illustration showing links to Plunge Care information while secure access is prepared"
       />
 
-      <section className="public-section public-section--surface" aria-labelledby="access-options-title">
+      <section className="public-section" aria-labelledby="access-options-title">
         <div className="public-container">
           <SectionHeader
             eyebrow="Helpful Links"

@@ -19,7 +19,13 @@ export function ServicesPage() {
         )}
         eyebrow="Services"
         lede="Explore online care categories designed to start with your need and continue through licensed provider review."
-        title="Online Care That Starts With Provider Review"
+        title={(
+          <>
+            Online Care That Starts{" "}
+            <br />
+            <span className="public-hero__accent">With Provider Review</span>
+          </>
+        )}
         visual="services"
         visualLabel="Illustration of service categories, provider review, and laboratory request timing"
       />
@@ -44,9 +50,11 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="public-section public-section--surface" aria-labelledby="review-title">
+      {/* t30 30a: the mint/plain card pair becomes the page's mid-section
+          band — bare articles on public-section--band, copy verbatim. */}
+      <section className="public-section public-section--band" aria-labelledby="review-title">
         <div className="public-container public-grid public-grid--two">
-          <article className="public-card public-card--mint">
+          <article>
             <p className="public-eyebrow">Provider Review</p>
             <h2 id="review-title">Clinical Appropriateness Is Determined by a Provider</h2>
             <p>
@@ -54,7 +62,7 @@ export function ServicesPage() {
               another next step is appropriate.
             </p>
           </article>
-          <article className="public-card">
+          <article>
             <p className="public-eyebrow">Laboratory Requests</p>
             <h2>Laboratory Pricing Stays Protected Before Review</h2>
             <p>
@@ -64,7 +72,7 @@ export function ServicesPage() {
         </div>
       </section>
 
-      <section className="public-section" aria-labelledby="service-process-title">
+      <section className="public-section public-section--surface" aria-labelledby="service-process-title">
         <div className="public-container">
           <SectionHeader
             eyebrow="Process"
@@ -72,7 +80,7 @@ export function ServicesPage() {
             lede="Share your care needs, receive provider review, and follow guidance based on that review."
             title="A Simple Care Path"
           />
-          <ol className="public-process">
+          <ol className="public-process public-process--numerals">
             {careProcessSteps.map((step) => (
               <li key={step.title}>
                 <h3>{step.title}</h3>
@@ -80,6 +88,20 @@ export function ServicesPage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      {/* t30 30a: one full-bleed scrim band per page closes Services before
+          the footer. Copy below is the reference's — flagged as new. */}
+      <section aria-label="Provider decision assurance" className="public-section public-section--scrim">
+        <div aria-hidden="true" className="public-media public-media--scrim">
+          <span className="public-media__caption">Full-bleed photo — provider reviewing a care request</span>
+        </div>
+        <div className="public-container">
+          <div>
+            <h2>Every Category Ends in a Provider Decision</h2>
+            <p>Submitting a request does not guarantee approval, treatment, or a prescription.</p>
+          </div>
         </div>
       </section>
     </PublicPageShell>

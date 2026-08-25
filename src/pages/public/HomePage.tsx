@@ -19,7 +19,6 @@ export function HomePage() {
   return (
     <PublicPageShell pathname="/">
       <PageHero
-        variant="split"
         actions={(
           <>
             <LinkButton href={publicCtas.startCare.href} size="lg">
@@ -37,7 +36,7 @@ export function HomePage() {
         lede="Begin online, receive licensed provider review, and follow clear next steps with transparent payment timing."
         title={(
           <>
-            Modern Telehealth Care,
+            Modern Telehealth Care,{" "}
             <br />
             <span className="public-hero__accent">Made Simple.</span>
           </>
