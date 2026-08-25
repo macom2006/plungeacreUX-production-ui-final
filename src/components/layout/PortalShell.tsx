@@ -250,6 +250,10 @@ export function PortalShell({
               {currentPathname}
             </span>
           ) : null}
+          {/* TODO(auth-phase): the canvases draw a Sign out pill here on the
+              provider (19a) and admin (25a) top bars. No sign-out behaviour
+              exists in the app today, so the control ships with real auth —
+              see qa/design-revamp-status.md, outstanding phase 3 scope. */}
         </header>
         <main className="portal-shell__main" id="portal-main-content" tabIndex={-1}>
           {children}

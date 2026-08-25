@@ -91,9 +91,14 @@ export function PatientPortalRouter({ pathname }: PatientPortalRouterProps) {
       pageTitle={getPageTitle(pathname)}
       role="patient"
       sidebarAction={(
-        <LinkButton href={temporaryRoutes.startCare} variant="primary">
-          Start Care
-        </LinkButton>
+        <>
+          {/* TODO(auth-phase): the design also draws Sign out for the patient
+              surface. Omitted until real auth lands — see
+              qa/design-revamp-status.md, outstanding phase 3 scope. */}
+          <LinkButton href={temporaryRoutes.startCare} variant="primary">
+            Start Care
+          </LinkButton>
+        </>
       )}
     >
       {renderPatientRoute(pathname)}
