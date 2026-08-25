@@ -1,4 +1,4 @@
-export type MarketingRoutePath = "/" | "/services" | "/for-providers" | "/pricing" | "/faq";
+export type MarketingRoutePath = "/" | "/for-patients" | "/services" | "/for-providers" | "/pricing" | "/faq";
 export type TemporaryRoutePath = "/sign-in" | "/start-care";
 export type PublicRoutePath = MarketingRoutePath | TemporaryRoutePath;
 export type DevelopmentRoutePath = "/foundation" | "/foundation/components" | "/foundation/portal";
@@ -66,6 +66,7 @@ export interface RouteMetadata {
 
 export const publicRoutes = {
   faq: "/faq",
+  forPatients: "/for-patients",
   forProviders: "/for-providers",
   home: "/",
   pricing: "/pricing",
@@ -190,8 +191,9 @@ export function getAdminProviderId(pathname: string): string | null {
 }
 
 export const primaryNavigation: NavItem[] = [
-  { href: publicRoutes.services, label: "Services" },
+  { href: publicRoutes.forPatients, label: "For Patients" },
   { href: publicRoutes.forProviders, label: "For Providers" },
+  { href: publicRoutes.services, label: "Services" },
   { href: publicRoutes.pricing, label: "Pricing" },
   { href: publicRoutes.faq, label: "FAQ" },
 ];
@@ -239,6 +241,11 @@ export const routeMetadata: Record<PublicRoutePath | DevelopmentRoutePath | "not
       "Start online care with Plunge Care through licensed provider review, clear next steps, and transparent payment timing.",
     robots: "index, follow",
     title: "Plunge Care | Modern Telehealth Care, Made Simple",
+  },
+  "/for-patients": {
+    description: "How Plunge Care works for patients: care requests, provider review, transparent pricing, and one private portal.",
+    robots: "index, follow",
+    title: "For Patients | Plunge Care",
   },
   "/faq": {
     description:

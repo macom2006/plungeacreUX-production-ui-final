@@ -138,7 +138,7 @@
   /* Letter-spacing */
   --tracking-display: -0.02em;
   --tracking-card-title: -0.01em;
-  --tracking-micro: 0.12em; /* canvas eyebrows use .12em */
+  --tracking-micro: 0.1em; /* DESIGN LOCK: micro-labels +.1em */
   --tracking-wordmark: -0.015em;
 
   --line-height-tight: 1.2;

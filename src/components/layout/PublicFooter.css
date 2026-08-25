@@ -1,14 +1,14 @@
 .public-footer {
   background: var(--color-footer);
   color: var(--color-text-inverse);
-  padding: var(--space-12) clamp(var(--space-4), 4vw, var(--space-10)) var(--space-8);
+  padding: var(--space-12) 40px var(--space-8);
 }
 
 .public-footer__inner {
   display: grid;
   gap: var(--space-8);
   margin-inline: auto;
-  max-width: var(--content-width);
+  max-width: 80rem; /* DESIGN LOCK: 1280 measure */
 }
 
 .public-footer__brand {

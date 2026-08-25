@@ -1,14 +1,13 @@
 /* Homepage — canvas 7a/7b. Sentence-case display type with accent phrases,
    soft washes, list rows, bright closing band. Classes namespaced home-*.
-   The canvas draws public pages on a 1360px measure (40px page padding at
-   1440), wider than the legacy 72rem token — set once here. */
+   DESIGN LOCK: content measure 1280. */
 
 .home-hero,
 .home-section,
 .home-band__inner,
 .home-closing__inner,
 .home-trust {
-  max-width: 85rem;
+  max-width: 80rem;
 }
 
 .home-eyebrow {
