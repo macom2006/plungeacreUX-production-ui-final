@@ -141,6 +141,54 @@ function Chevron() {
   );
 }
 
+const serviceGlyphs: Record<string, React.ReactNode> = {
+  "Dermatology": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M9 10h.01M15 10h.01M9 15c1 .8 2 1.2 3 1.2s2-.4 3-1.2" />
+    </svg>
+  ),
+  "General care": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <path d="M3 12h4l3-7 4 14 3-7h4" />
+    </svg>
+  ),
+  "Lab testing": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <path d="M9 3v6.5L4.5 17a3 3 0 0 0 2.6 4.5h9.8A3 3 0 0 0 19.5 17L15 9.5V3" />
+      <path d="M8 3h8" />
+    </svg>
+  ),
+  "Men's health": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M6 20c0-3.3 2.7-6 6-6s6 2.7 6 6" />
+    </svg>
+  ),
+  "Prescription requests": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <rect x="4" y="3" width="10" height="18" rx="3" transform="rotate(-45 12 12)" />
+      <path d="M8.5 8.5l7 7" />
+    </svg>
+  ),
+  "Respiratory care": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <path d="M12 4v8M12 12c0 4-1.5 7-4.5 7S3 16.5 3 14c0-2 1.2-3.5 3-3.5M12 12c0 4 1.5 7 4.5 7s4.5-2.5 4.5-5c0-2-1.2-3.5-3-3.5" />
+    </svg>
+  ),
+  "Weight loss / GLP-1": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <path d="M4 20V10M10 20V4M16 20v-7M21 20H3" />
+    </svg>
+  ),
+  "Women's health": (
+    <svg fill="none" height={22} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.7} viewBox="0 0 24 24" width={22}>
+      <circle cx="12" cy="8" r="5" />
+      <path d="M12 13v8M9 18h6" />
+    </svg>
+  ),
+};
+
 function TrustGlyph() {
   return (
     <svg aria-hidden="true" fill="none" height={15} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} viewBox="0 0 24 24" width={15}>
@@ -379,7 +427,9 @@ export function HomePage() {
           <div className="home-service-list">
             {serviceRows.map((row) => (
               <a className="home-service-row" href={publicRoutes.services} key={row.title}>
-                <span aria-hidden="true" className={`home-service-row__icon home-service-row__icon--${row.tint}`} />
+                <span aria-hidden="true" className={`home-service-row__icon home-service-row__icon--${row.tint}`}>
+                  {serviceGlyphs[row.title]}
+                </span>
                 <span className="home-service-row__copy">
                   <h3>{row.title}</h3>
                   <p>{row.body}</p>
