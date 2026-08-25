@@ -27,8 +27,17 @@ export const careStatusTone: Record<CareStatus, StatusBadgeTone> = {
   "declined": "danger",
   "payment-failed": "danger",
   "payment-required": "warning",
-  "pending-review": "warning",
+  "pending-review": "information",   // settled: amber means the user must act
   "submitted": "information",
+};
+
+export type LicenceStatus = "pending" | "verified" | "rejected" | "expired";
+
+export const licenceStatusTone: Record<LicenceStatus, StatusBadgeTone> = {
+  expired: "neutral",               // lapsed and renewable, not a rejection
+  pending: "information",
+  rejected: "danger",
+  verified: "success",
 };
 
 const careStatusLabel: Record<CareStatus, string> = {

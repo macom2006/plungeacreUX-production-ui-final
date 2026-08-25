@@ -14,6 +14,7 @@ export function PublicNav({ currentPathname = window.location.pathname }: Public
 
   return (
     <header className="public-nav">
+      <div className="public-nav__inner">
       <a className="public-nav__brand" href="/" aria-label="Plunge Care home">
         <img alt="" aria-hidden="true" className="public-nav__mark" src={brandMarkUrl} />
         <span aria-hidden="true" className="public-nav__wordmark">
@@ -48,21 +49,10 @@ export function PublicNav({ currentPathname = window.location.pathname }: Public
         <LinkButton href={temporaryRoutes.signIn} variant="ghost">
           Sign In
         </LinkButton>
-        <LinkButton href="/for-providers" variant="secondary">
-          <svg aria-hidden="true" fill="none" height={15} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} viewBox="0 0 24 24" width={15}>
-            <path d="M5 3v6a5 5 0 0 0 10 0V3M8 3v2M12 3v2" />
-            <circle cx="19" cy="14" r="2.5" />
-            <path d="M10 14v2a5 5 0 0 0 9-1.5" />
-          </svg>
-          For Providers
-        </LinkButton>
-        <LinkButton href={temporaryRoutes.startCare}>
-          <svg aria-hidden="true" fill="none" height={15} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.8} viewBox="0 0 24 24" width={15}>
-            <circle cx="12" cy="8" r="3.5" />
-            <path d="M5 20c0-3.9 3.1-7 7-7s7 3.1 7 7" />
-          </svg>
+        <LinkButton href={temporaryRoutes.startCare} variant="secondary">
           Get Started
         </LinkButton>
+      </div>
       </div>
       <Drawer
         description="Navigation links for Plunge Care information and account access."

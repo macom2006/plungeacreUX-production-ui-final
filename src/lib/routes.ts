@@ -51,7 +51,8 @@ export interface NavItem {
 export interface FooterGroup {
   ariaLabel: string;
   links: Array<{
-    href: RoutePath;
+    /** "#" mirrors the reference for routes that have not shipped yet. */
+    href: RoutePath | "#";
     label: string;
     note?: string;
   }>;
@@ -200,38 +201,47 @@ export const primaryNavigation: NavItem[] = [
 
 export const footerGroups: FooterGroup[] = [
   {
-    ariaLabel: "Site pages",
+    ariaLabel: "Popular treatment links",
     links: [
-      { href: publicRoutes.services, label: "Services" },
-      { href: publicRoutes.pricing, label: "Pricing" },
+      { href: "#", label: "Weight loss treatment" },
+      { href: "#", label: "GLP-1 agonists" },
+      { href: "#", label: "Erectile dysfunction" },
+      { href: "#", label: "Hormone replacement" },
+      { href: "#", label: "Birth control" },
+    ],
+    title: "Popular Treatments",
+  },
+  {
+    ariaLabel: "Condition links",
+    links: [
+      { href: "#", label: "Acne treatment" },
+      { href: "#", label: "Diabetes care" },
+      { href: "#", label: "High blood pressure" },
+      { href: "#", label: "Asthma treatment" },
+      { href: "#", label: "Perimenopause" },
+    ],
+    title: "Conditions",
+  },
+  {
+    ariaLabel: "Infection and testing links",
+    links: [
+      { href: "#", label: "Antibiotics online" },
+      { href: "#", label: "UTI treatment" },
+      { href: "#", label: "STD treatment" },
+      { href: "#", label: "TB blood test" },
+      { href: "#", label: "Prescription refills" },
+    ],
+    title: "Infections & Testing",
+  },
+  {
+    ariaLabel: "Company links",
+    links: [
+      { href: "#", label: "About" },
       { href: publicRoutes.faq, label: "FAQ" },
+      { href: publicRoutes.forProviders, label: "For providers" },
+      { href: "#", label: "Contact" },
     ],
-    title: "Explore",
-  },
-  {
-    ariaLabel: "Patient links",
-    links: [
-      { href: temporaryRoutes.startCare, label: "Start care" },
-      { href: publicRoutes.services, label: "How care works" },
-      { href: publicRoutes.pricing, label: "Pricing basics" },
-    ],
-    title: "Patients",
-  },
-  {
-    ariaLabel: "Provider links",
-    links: [
-      { href: publicRoutes.forProviders, label: "For Providers" },
-      { href: publicRoutes.faq, label: "Provider questions" },
-    ],
-    title: "Providers",
-  },
-  {
-    ariaLabel: "Support links",
-    links: [
-      { href: publicRoutes.faq, label: "FAQ" },
-      { href: temporaryRoutes.signIn, label: "Sign in" },
-    ],
-    title: "Support",
+    title: "Company",
   },
 ];
 

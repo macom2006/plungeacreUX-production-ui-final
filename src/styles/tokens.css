@@ -1,145 +1,115 @@
 :root {
-  /* ------------------------------------------------------------------ */
-  /* Palette — teal/slate design system (design handoff 2026-08).       */
-  /* Supersedes AGENTS.md §3 colour per product-owner decision recorded */
-  /* in the handoff README. Ink is the darkest value on the page —      */
-  /* nothing darker ships anywhere in this system.                      */
-  /* ------------------------------------------------------------------ */
+  /* ================================================================== */
+  /* DESIGN LOCK — pasted verbatim from implementation/tokens.delta.css. */
+  /* Do not edit these values; every number traces to DESIGN-LOCK.md.    */
+  /* ================================================================== */
 
-  /* Ink & text */
-  --color-text: #274c63; /* ink — all headings and body text */
-  --color-text-muted: #52677a; /* secondary text, labels, metadata */
-  --color-text-subtle: #8da0ae; /* faint metadata; same value as placeholder */
-  --color-text-inverse: #ffffff;
-  --color-placeholder: #8da0ae;
+  /* --- palette: replaces the navy/blue set --- */
+  --color-brand-navy: #274C63;      /* kept as an alias so existing rules keep working */
+  --color-primary: #0FA6C0;
+  --color-primary-hover: #0B8FA6;
+  --color-action: #0FA6C0;
+  --color-action-hover: #0B8FA6;
 
-  /* Brand alias — kept so existing components re-token without edits.  */
-  /* Headings formerly navy are ink now. The wordmark is a PNG asset    */
-  /* and does not read this token.                                      */
-  --color-brand-navy: #274c63;
+  --color-page: #E7F0F2;
+  --color-surface: #FFFFFF;
+  --color-surface-soft: #E7F0F2;
+  --color-surface-mint: #DFF4F8;
+  --color-border: #D7E4E9;
+  --color-border-strong: #C9DCE4;
 
-  /* Accent (primary actions, links, active nav, focus) */
-  --color-primary: #0fa6c0;
-  --color-primary-hover: #0b8fa6;
-  --color-action: #0fa6c0;
-  --color-action-hover: #0b8fa6;
-  --color-accent-soft: #dff4f8; /* badge and hover fills */
-  --color-accent-tint: #e6f6fa; /* nav row hover */
+  --color-text: #274C63;
+  --color-text-muted: #52677A;
+  --color-text-subtle: #52677A;
+  --color-placeholder: #8DA0AE;
+  --color-focus: #0FA6C0;
 
-  /* Surfaces */
-  --color-page: #e7f0f2; /* ground — app background, inset rows */
-  --color-surface: #ffffff; /* card */
-  --color-surface-soft: #eaf1f4; /* inset rows, soft dividers */
-  --color-surface-mint: #dff4f8; /* legacy alias → accent-soft */
-  --color-surface-raised: #ffffff;
-  --color-band: #3c6883; /* mid-page solid band, white type */
-  --color-footer: #2c5570; /* public footer */
-  --color-scrim: rgb(69 117 146 / 32%); /* photo scrim, white type */
-  --color-overlay: rgb(39 76 99 / 56%); /* dialog/drawer backdrop (ink-based) */
+  --color-success: #1E7A3C;   --color-success-soft: #E7F5EA;
+  --color-warning: #8A5A00;   --color-warning-soft: #FBF0DC;
+  --color-danger:  #A83A20;   --color-danger-soft:  #FDEAE3;
+  --color-info:    #0B7F94;   --color-info-soft:    #DFF4F8;
+  --color-neutral: #52677A;   --color-neutral-soft: #EDF2F4;
 
-  /* Lines */
-  --color-border: #c9dce4; /* input borders */
-  --color-border-strong: #8da0ae;
-  --color-divider: #d7e4e9; /* rules and table borders */
-  --color-divider-soft: #eaf1f4;
+  /* --- new: band, scrim, footer, accent tint --- */
+  --color-band: #3C6883;
+  --color-scrim: #457592;
+  --color-footer: #2C5570;
+  --color-accent-tint: #E6F6FA;
 
-  /* Controls */
-  --color-control: #ffffff;
-  --color-control-disabled: #eaf1f4;
+  /* --- category tints --- */
+  --color-labs: #1E7A3C;     --color-labs-soft: #E7F5EA;
+  --color-messages: #A83A20; --color-messages-soft: #FDEAE3;
+  --color-billing: #8A5A00;  --color-billing-soft: #FBF0DC;
+  --color-profile: #6A4FCB;  --color-profile-soft: #EFE9FC;
 
-  /* Status pairs (background = *-soft, foreground = base).             */
-  /* Payment required is always amber (warning), never red.             */
-  --color-success: #1e7a3c;
-  --color-success-soft: #e7f5ea;
-  --color-warning: #8a5a00;
-  --color-warning-soft: #fbf0dc;
-  --color-danger: #a83a20;
-  --color-danger-hover: #8c3119; /* derived: darkened step of danger */
-  --color-danger-soft: #fdeae3;
-  --color-info: #0b7f94;
-  --color-info-soft: #dff4f8;
-  --color-teal: #0b7f94; /* legacy alias → info */
-  --color-teal-soft: #dff4f8;
-  --color-neutral: #52677a;
-  --color-neutral-soft: #edf2f4;
-  --color-role: #6a4fcb; /* purple — roles */
-  --color-role-soft: #efe9fc;
-
-  /* Category tints (portal nav icons and chips) */
-  --tint-labs: var(--color-success);
-  --tint-labs-soft: var(--color-success-soft);
-  --tint-messages: var(--color-danger);
-  --tint-messages-soft: var(--color-danger-soft);
-  --tint-billing: var(--color-warning);
-  --tint-billing-soft: var(--color-warning-soft);
-  --tint-profile: var(--color-role);
-  --tint-profile-soft: var(--color-role-soft);
-
-  --color-accent-faint: #7ecbdd; /* filled display numerals (canvas 7a) */
-  --color-closing-band: #12a7c0; /* bright closing CTA band (canvas 7a) */
-
-  --color-focus: #0fa6c0;
-
-  /* ------------------------------------------------------------------ */
-  /* Typography — Outfit display / Inter body.                          */
-  /* Supersedes AGENTS.md §17 font families per the same decision.      */
-  /* Weights: Outfit 300/600/700 (700 only for outlined numerals);      */
-  /* Inter 400 body, 500 nav and labels, 600 emphasis, 700 loaded for   */
-  /* public display pairing.                                            */
-  /* ------------------------------------------------------------------ */
+  /* --- type --- */
   --font-heading: Outfit, Inter, system-ui, sans-serif;
   --font-body: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: ui-monospace, Menlo, monospace; /* routes, IDs, times, money, clause numbers */
-  --font-family-base: var(--font-body);
+  --font-mono: ui-monospace, Menlo, Monaco, monospace;
   --font-weight-light: 300;
+
+  /* public ramp */
+  --font-size-hero: 5.75rem;      /* 92 landing h1 */
+  --font-size-6xl: 5rem;          /* 80 secondary h1 */
+  --font-size-5xl: 4.5rem;        /* 72 closing CTA h2 */
+  --font-size-4xl: 3.875rem;      /* 62 section h2 */
+  --font-size-3xl: 3.5rem;        /* 56 band h2 */
+  --font-size-2xl: 2.75rem;       /* 44 paired photo h2 */
+  --font-size-xl: 1.875rem;       /* 30 card / clause */
+  --font-size-lede: 1.3125rem;    /* 21 */
+  --font-size-lg: 1.1875rem;      /* 19 */
+  --font-size-md: 1.0625rem;      /* 17 body */
+  --font-size-sm: 1rem;           /* 16 secondary */
+  --font-size-xs: 0.8125rem;      /* 13 micro-label */
+
+  /* app ramp — portals, admin, onboarding */
+  --app-size-title: 1.625rem;     /* 26 */
+  --app-size-metric: 1.5rem;      /* 24 */
+  --app-size-card: 1rem;          /* 16 */
+  --app-size-body: 0.875rem;      /* 14 */
+  --app-size-meta: 0.8125rem;     /* 13 */
+  --app-size-micro: 0.6875rem;    /* 11 */
+
+  --tracking-tight: -0.02em;
+  --tracking-snug: -0.01em;
+  --tracking-wide: 0.1em;
+
+  /* --- radius, shadow, measure --- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;          /* 14 inputs */
+  --radius-lg: 1rem;              /* 16 nested */
+  --radius-xl: 1.25rem;           /* 20 cards */
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 8%), 0 12px 32px rgb(0 0 0 / 8%);
+  --shadow-md: var(--shadow-card);
+  --shadow-lg: 0 20px 48px rgb(0 0 0 / 16%);
+  --shadow-focus: 0 0 0 3px rgb(15 166 192 / 28%);
+
+  --content-width: 80rem;         /* 1280 */
+  --portal-content-width: 80rem;
+  --sidebar-width: 15.5rem;       /* 248 */
+  --sidebar-rail-width: 4.75rem;  /* 76 */
+  --control-height: 2.75rem;      /* 44 — never smaller */
+
+  /* ================================================================== */
+  /* Repo-standing tokens the delta does not redefine.                   */
+  /* ================================================================== */
+  --color-text-inverse: #ffffff;
+  --color-control: #ffffff;
+  --color-control-disabled: #eaf1f4;
+  --color-overlay: rgb(39 76 99 / 56%);
+  --color-danger-hover: #8c3119;
+  --color-teal: var(--color-info);
+  --color-teal-soft: var(--color-info-soft);
+
+  --font-family-base: var(--font-body);
   --font-weight-regular: 400;
   --font-weight-medium: 500;
   --font-weight-semibold: 600;
   --font-weight-bold: 700;
-  --font-weight-extrabold: 700; /* legacy alias; 800 is not in this system */
-
-  /* Legacy size scale (kept for existing components; re-target per     */
-  /* phase using the ramps below). */
-  --font-size-xs: 0.75rem;
-  --font-size-sm: 0.875rem;
-  --font-size-md: 1rem;
-  --font-size-lg: 1.125rem;
-  --font-size-xl: 1.375rem;
-  --font-size-2xl: 1.75rem;
-  --font-size-3xl: 2.25rem;
-
-  /* App ramp — portals, admin, onboarding (desktop / 390) */
-  --type-app-page-title: 1.625rem; /* 26 → 22 at 390 */
-  --type-app-page-title-mobile: 1.375rem;
-  --type-app-metric: 1.5rem; /* 24 → 20 at 390 */
-  --type-app-metric-mobile: 1.25rem;
-  --type-app-section-title: 1rem; /* 16 */
-  --type-app-body: 0.875rem; /* 14 — rows, nav, buttons, table cells */
-  --type-app-meta: 0.8125rem; /* 13 — metadata, timestamps, mono IDs */
-  --type-app-micro: 0.6875rem; /* 11 — uppercase eyebrows only */
-
-  /* Public ramp — marketing pages (desktop / 390) */
-  --type-public-h1: 5.75rem; /* 92 → 46/42 */
-  --type-public-h1-secondary: 5rem; /* 80 */
-  --type-public-h1-mobile: 2.875rem; /* 46 */
-  --type-public-cta-h2: 4.5rem; /* 72 → 38 */
-  --type-public-h2: 3.875rem; /* 62 → 38 */
-  --type-public-h2-mobile: 2.375rem; /* 38 */
-  --type-public-band-h2: 3.5rem; /* 56/48 → 34/32 */
-  --type-public-photo-h2: 2.75rem; /* 44 → 34 */
-  --type-public-card-title: 1.875rem; /* 30 → 26/24/22 */
-  --type-public-numeral: 6.5rem; /* 104 outlined step numerals, Outfit 700 */
-  --type-public-lede: 1.3125rem; /* 21 */
-  --type-public-section-body: 1.1875rem; /* 19 */
-  --type-public-body: 1.0625rem; /* 17 — body, table cells, lists */
-  --type-public-secondary: 1rem; /* 16 — floor; only mono may sit at 15 */
-  --type-public-micro: 0.8125rem; /* 13 uppercase +.1em 600 */
-
-  /* Letter-spacing */
-  --tracking-display: -0.02em;
-  --tracking-card-title: -0.01em;
-  --tracking-micro: 0.1em; /* DESIGN LOCK: micro-labels +.1em */
-  --tracking-wordmark: -0.015em;
+  --font-weight-extrabold: 700; /* no 800 face ships; heaviest loaded weight */
 
   --line-height-tight: 1.2;
   --line-height-base: 1.5;
@@ -156,33 +126,64 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
-  /* Radius — card 20 · nested 16 · inputs 14 · pills 999 */
-  --radius-sm: 0.875rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.25rem;
-  --radius-pill: 999px;
-
-  /* Shadows — card and dialog from the design; sm is the card's close  */
-  /* component alone for flat contexts.                                 */
-  --shadow-sm: 0 1px 2px rgb(0 0 0 / 8%);
-  --shadow-md: 0 1px 2px rgb(0 0 0 / 8%), 0 12px 32px rgb(0 0 0 / 8%);
-  --shadow-lg: 0 20px 48px rgb(0 0 0 / 16%);
-  --shadow-focus: 0 0 0 3px rgb(15 166 192 / 32%);
-
-  --content-width: 72rem;
-  --portal-content-width: 82rem;
-  --sidebar-width: 15.5rem; /* 248px */
-  --rail-width: 4.75rem; /* 76px icon rail at 1024 */
   --topbar-height: 4.5rem;
-
-  /* 44px rule: every interactive element keeps a 44px minimum hit      */
-  /* target at every width, box-sizing border-box.                      */
-  --hit-target: 2.75rem;
-  --control-height: 2.75rem;
-  --control-height-sm: 2.75rem; /* raised from 40px to honour the 44px rule */
+  --control-height-sm: 2.75rem;
   --control-height-lg: 3.25rem;
+  --hit-target: 2.75rem;
 
   --motion-fast: 120ms;
   --motion-base: 180ms;
   --motion-slow: 260ms;
+
+  /* ================================================================== */
+  /* COMPAT ALIASES — names used by the portal surfaces built before the */
+  /* lock's portal reference exists. Pure aliases to locked values; they */
+  /* are retired when the portals get their reference pass.              */
+  /* ================================================================== */
+  --type-app-page-title: var(--app-size-title);
+  --type-app-page-title-mobile: 1.375rem;
+  --type-app-metric: var(--app-size-metric);
+  --type-app-metric-mobile: 1.25rem;
+  --type-app-section-title: var(--app-size-card);
+  --type-app-body: var(--app-size-body);
+  --type-app-meta: var(--app-size-meta);
+  --type-app-micro: var(--app-size-micro);
+
+  --type-public-h1: var(--font-size-hero);
+  --type-public-h1-secondary: var(--font-size-6xl);
+  --type-public-h1-mobile: 2.875rem;
+  --type-public-cta-h2: var(--font-size-5xl);
+  --type-public-h2: var(--font-size-4xl);
+  --type-public-h2-mobile: 2.375rem;
+  --type-public-band-h2: var(--font-size-3xl);
+  --type-public-photo-h2: var(--font-size-2xl);
+  --type-public-card-title: var(--font-size-xl);
+  --type-public-numeral: 6.5rem;
+  --type-public-lede: var(--font-size-lede);
+  --type-public-section-body: var(--font-size-lg);
+  --type-public-body: var(--font-size-md);
+  --type-public-secondary: var(--font-size-sm);
+  --type-public-micro: var(--font-size-xs);
+
+  --tracking-display: var(--tracking-tight);
+  --tracking-card-title: var(--tracking-snug);
+  --tracking-micro: var(--tracking-wide);
+  --tracking-wordmark: -0.015em;
+
+  --color-accent-soft: var(--color-info-soft);
+  --color-divider: var(--color-border);
+  --color-divider-soft: #eaf1f4;
+  --color-role: var(--color-profile);
+  --color-role-soft: var(--color-profile-soft);
+  --tint-labs: var(--color-labs);
+  --tint-labs-soft: var(--color-labs-soft);
+  --tint-messages: var(--color-messages);
+  --tint-messages-soft: var(--color-messages-soft);
+  --tint-billing: var(--color-billing);
+  --tint-billing-soft: var(--color-billing-soft);
+  --tint-profile: var(--color-profile);
+  --tint-profile-soft: var(--color-profile-soft);
+  --rail-width: var(--sidebar-rail-width);
+  --color-accent-faint: #7ecbdd;
+  --color-closing-band: #12a7c0;
 }

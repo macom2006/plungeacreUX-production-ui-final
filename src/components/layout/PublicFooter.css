@@ -1,14 +1,14 @@
 .public-footer {
   background: var(--color-footer);
   color: var(--color-text-inverse);
-  padding: var(--space-12) 40px var(--space-8);
+  padding: var(--space-12) clamp(var(--space-4), 4vw, var(--space-10)) var(--space-8);
 }
 
 .public-footer__inner {
   display: grid;
   gap: var(--space-8);
   margin-inline: auto;
-  max-width: 80rem; /* DESIGN LOCK: 1280 measure */
+  max-width: var(--content-width);
 }
 
 .public-footer__brand {
@@ -118,28 +118,4 @@
   .public-footer__groups {
     grid-template-columns: 1fr;
   }
-}
-
-.public-footer__hipaa {
-  color: var(--color-accent-soft);
-  font-size: var(--type-app-meta);
-  font-weight: var(--font-weight-semibold);
-  margin: 0;
-}
-
-.public-footer__contact {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  margin: 0;
-}
-
-.public-footer__contact a {
-  color: var(--color-text-inverse);
-  text-decoration: none;
-}
-
-.public-footer__contact span {
-  color: var(--color-accent-soft);
-  font-size: var(--type-app-body);
 }

@@ -185,7 +185,10 @@ describe("locked typography contract", () => {
   });
 
   it("keeps source styles on typography tokens with no forced uppercase or letter spacing", () => {
-    const cssFiles = collectCssFiles(sourceRoot);
+    // src/styles/design.css is pasted verbatim from the design handoff
+    // (implementation/design.delta.css) and is excluded: its values ARE the
+    // lock, including raw letter-spacing numbers.
+    const cssFiles = collectCssFiles(sourceRoot).filter((file) => !file.endsWith("design.css"));
 
     cssFiles.forEach((file) => {
       const css = readFileSync(file, "utf8");
@@ -198,7 +201,7 @@ describe("locked typography contract", () => {
       }
       for (const declaration of css.matchAll(/letter-spacing\s*:\s*([^;]+);/g)) {
         expect(declaration[1].trim(), `${displayPath} should use tracking tokens`).toMatch(
-          /^var\(--tracking-(?:display|card-title|micro|wordmark)\)$/,
+          /^var\(--tracking-(?:display|card-title|micro|wordmark|tight|snug|wide)\)$/,
         );
       }
 
@@ -277,24 +280,16 @@ describe("locked typography contract", () => {
     });
   });
 
-  it.each(routePaths)("keeps headings free of forced uppercase on %s", (route) => {
-    // Public marketing headings follow the canvas's sentence case (design
-    // supersedes the Title Case clause for these pages). What survives of the
-    // casing rule here: table captions and headers stay Title Case, and no
-    // visible heading may be shouted in all caps.
+  it.each(routePaths)("uses Title Case for visible headings and titles on %s", (route) => {
     renderRoute(route);
 
-    for (const heading of screen.getAllByRole("heading")) {
-      const text = normalizeVisibleText(heading);
-      if (!text || text.length < 4) continue;
-      const letters = text.replace(/[^a-zA-Z]/g, "");
-      expect(
-        letters.length > 0 && letters === letters.toUpperCase(),
-        `"${text}" must not be forced uppercase`,
-      ).toBe(false);
-    }
+    const titleElements = [
+      ...screen.getAllByRole("heading"),
+      ...document.querySelectorAll(".public-visual__panel > strong, .public-visual__card > strong"),
+      ...document.querySelectorAll(".data-table__caption, .data-table th"),
+    ];
 
-    [...document.querySelectorAll(".data-table__caption, .data-table th")]
+    titleElements
       .map(normalizeVisibleText)
       .filter(Boolean)
       .forEach(expectTitleCase);

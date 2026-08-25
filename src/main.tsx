@@ -10,6 +10,7 @@ import "@fontsource/outfit/600.css";
 import "@fontsource/outfit/700.css";
 import "./styles/tokens.css";
 import "./styles/globals.css";
+import "./styles/design.css";
 
 createRoot(document.getElementById("root") as HTMLElement).render(
   <StrictMode>

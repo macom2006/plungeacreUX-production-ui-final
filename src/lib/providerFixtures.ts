@@ -286,7 +286,7 @@ export const licenseStatusLabels: Record<LicenseStatus, string> = {
 
 export const licenseStatusTone: Record<LicenseStatus, StatusBadgeTone> = {
   expired: "neutral",
-  pending: "warning",
+  pending: "information", // settled by CODE-CHANGES: amber means the user must act
   rejected: "danger",
   verified: "success",
 };

@@ -16,11 +16,6 @@ export function PublicFooter() {
             </span>
           </a>
           <p>{footerDescription}</p>
-          <p className="public-footer__hipaa">Secure &amp; HIPAA compliant</p>
-          <p className="public-footer__contact">
-            <a href="mailto:support@plungecare.com">support@plungecare.com</a>
-            <span>(833) 555-PLUNGE</span>
-          </p>
         </div>
         <div className="public-footer__groups">
           {footerGroups.map((group) => (
@@ -37,9 +32,14 @@ export function PublicFooter() {
             </nav>
           ))}
         </div>
-        <p className="public-footer__copyright">
-          Copyright 2026 Plunge Care. All rights reserved.
-        </p>
+        <div className="public-footer__legal">
+          <p className="public-footer__copyright">
+            Copyright 2026 Plunge Care. All rights reserved.
+          </p>
+          <a className="public-footer__legal-link" href="#">Privacy policy</a>
+          <a className="public-footer__legal-link" href="#">Terms of service</a>
+          <a className="public-footer__legal-link" href="#">HIPAA notice</a>
+        </div>
       </div>
     </footer>
   );

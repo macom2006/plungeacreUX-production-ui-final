@@ -49,7 +49,7 @@ afterEach(() => {
 
 describe("public routing and layout separation", () => {
   it.each([
-    [publicRoutes.home, "Modern telehealth care, made simple."],
+    [publicRoutes.home, "Modern Telehealth Care, Made Simple."],
     [publicRoutes.services, "Online Care That Starts With Provider Review"],
     [publicRoutes.forProviders, "Provider Participation, Presented Clearly"],
     [publicRoutes.pricing, "Clear Pricing Timing Before Payment"],
@@ -67,7 +67,7 @@ describe("public routing and layout separation", () => {
   it("renders the production homepage at root instead of the foundation preview", () => {
     const { container } = renderRoute(publicRoutes.home);
 
-    expect(screen.getByRole("heading", { level: 1, name: "Modern telehealth care, made simple." })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Modern Telehealth Care, Made Simple." })).toBeVisible();
     expect(screen.queryByText("Shared Shell, Tokens, and Primitives")).not.toBeInTheDocument();
     expect(container.textContent).not.toMatch(/\$\d/);
   });
@@ -287,11 +287,14 @@ describe("FAQ and footer semantics", () => {
     const { container } = renderRoute(publicRoutes.home);
 
     const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByRole("navigation", { name: "Site pages" })).toBeInTheDocument();
-    expect(within(footer).getByRole("navigation", { name: "Patient links" })).toBeInTheDocument();
-    expect(within(footer).getByRole("navigation", { name: "Provider links" })).toBeInTheDocument();
-    expect(within(footer).getByRole("navigation", { name: "Support links" })).toBeInTheDocument();
-    expect(within(footer).getByRole("link", { name: "Start care" })).toHaveAttribute("href", "/start-care");
+    // DESIGN LOCK footer: four link columns beside the brand block.
+    expect(within(footer).getByRole("navigation", { name: "Popular treatment links" })).toBeInTheDocument();
+    expect(within(footer).getByRole("navigation", { name: "Condition links" })).toBeInTheDocument();
+    expect(within(footer).getByRole("navigation", { name: "Infection and testing links" })).toBeInTheDocument();
+    expect(within(footer).getByRole("navigation", { name: "Company links" })).toBeInTheDocument();
+    // DESIGN LOCK footer carries treatment/condition/company links; the
+    // start-care CTA lives in the nav and page bodies, not the footer.
+    expect(within(footer).getByRole("link", { name: "For providers" })).toHaveAttribute("href", "/for-providers");
     expect(container.textContent).not.toMatch(/Future destination/i);
     expect(container.textContent).not.toMatch(/Public website foundation/i);
   });

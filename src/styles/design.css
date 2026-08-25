@@ -1,0 +1,142 @@
+/* design.delta.css — the only new rules the locked design needs.
+   Load after the existing component CSS. Ordered by the file it amends. */
+
+/* ---------- globals.css ---------- */
+h1, h2, h3, h4, h5, h6 { color: var(--color-text); letter-spacing: var(--tracking-tight); }
+a { color: var(--color-action); }
+a:hover { color: var(--color-action-hover); }
+
+/* ---------- Button.css: pills, not 8px rects ---------- */
+.button { border-radius: var(--radius-pill); }
+.button--secondary { border-color: var(--color-border-strong); color: var(--color-text); }
+.button--secondary:hover:not(:disabled) { border-color: var(--color-primary); color: var(--color-primary); background: var(--color-surface); }
+.button--ghost { color: var(--color-text); }
+.button--ghost:hover:not(:disabled) { background: var(--color-surface-mint); color: var(--color-primary); }
+
+/* ---------- Card.css: 20px, borderless, and a column flex container ---------- */
+.card {
+  border: 0;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-card);
+  padding: 1.125rem;                 /* 18 */
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;                     /* 14 — this is what separates title from content */
+}
+.card__title { font-size: var(--app-size-card); color: var(--color-text); margin: 0; line-height: 1.2; }
+
+/* ---------- Form.css ---------- */
+.form-control, .select-wrap, .textarea { border-radius: var(--radius-md); border-color: var(--color-border-strong); }
+.form-field__label { font-size: var(--app-size-body); }
+.form-field__description, .form-field__message, .form-field__count { font-size: var(--app-size-meta); }
+.choice__input { accent-color: var(--color-primary); }
+.switch-field__control { width: 52px; height: 30px; padding: 3px; }
+.switch-field__control span { width: 24px; height: 24px; }
+.switch-field__control[aria-checked="true"] span { transform: translateX(22px); }
+
+/* ---------- Navigation.css: stepper marker is 24px, current step is a raised chip ---------- */
+.progress-steps__marker { width: 24px; height: 24px; font-size: var(--app-size-micro); background: var(--color-surface); border: 2px solid var(--color-border-strong); }
+.progress-steps__item--completed .progress-steps__marker { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
+.progress-steps__item--current .progress-steps__marker { background: var(--color-surface); border-color: var(--color-primary); color: var(--color-primary); }
+.progress-steps__item--current { background: var(--color-surface); border: 1px solid var(--color-primary); border-radius: var(--radius-lg); padding: 0.5rem 0.875rem; min-height: 44px; }
+.progress-steps__label { font-size: var(--app-size-body); }
+
+/* ---------- StatusBadge.css: tone pairs from the lock ---------- */
+.status-badge { font-size: var(--app-size-body); }
+.status-badge--information { background: var(--color-info-soft); color: var(--color-info); }
+.status-badge--success     { background: var(--color-success-soft); color: var(--color-success); }
+.status-badge--warning     { background: var(--color-warning-soft); color: var(--color-warning); }
+.status-badge--danger      { background: var(--color-danger-soft); color: var(--color-danger); }
+.status-badge--neutral     { background: var(--color-neutral-soft); color: var(--color-neutral); }
+
+/* ---------- Accordion.css ---------- */
+.accordion__item { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.accordion__trigger[aria-expanded="true"] { background: var(--color-surface-mint); }
+.accordion__icon { background: var(--color-surface-mint); color: var(--color-action); }
+
+/* ---------- PublicNav.css / PublicFooter.css: chrome takes the page measure ---------- */
+.public-nav { padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.public-nav__inner,
+.public-footer__inner { width: 100%; max-width: var(--content-width); margin-inline: auto; }
+.public-nav__links a[aria-current="page"] { background: var(--color-surface-mint); color: var(--color-action); border-radius: var(--radius-pill); }
+.public-footer { background: var(--color-footer); }
+.public-footer__wordmark span:last-child span:last-child { color: var(--color-surface-mint); }
+.public-footer__groups { grid-template-columns: 1.4fr repeat(4, minmax(0, 1fr)); }
+.public-footer__legal { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.public-footer__legal-link { display: inline-flex; align-items: center; min-height: 44px; color: rgb(255 255 255 / 94%); text-decoration: none; }
+@media (max-width: 860px) { .public-footer__groups { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .public-footer__groups { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- PublicPages.css: the four new section patterns ---------- */
+.public-container { max-width: var(--content-width); }
+.public-hero--split .public-hero__grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 2.5rem; }
+.public-hero--split h1 { font-size: var(--font-size-hero); letter-spacing: -0.035em; line-height: 1.02; }
+
+.public-section--band { background: var(--color-band); }
+.public-section--band h2, .public-section--band h3, .public-section--band p { color: var(--color-text-inverse); }
+.public-section--band .public-eyebrow { color: rgb(255 255 255 / 72%); }
+
+.public-section--scrim { position: relative; background: var(--color-scrim); padding: 0; }
+.public-section--scrim > .public-media::after { content: ""; position: absolute; inset: 0; background: var(--color-scrim); opacity: 0.32; }
+.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: center; padding-inline: clamp(1.25rem, 4vw, 2.5rem); }
+.public-section--scrim h2, .public-section--scrim p { color: var(--color-text-inverse); }
+
+.public-process--numerals { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+.public-process--numerals > li::before {
+  content: "0" counter(list-item);
+  font-family: var(--font-heading); font-size: 6.5rem; font-weight: 700; line-height: 0.9;
+  color: transparent; -webkit-text-stroke: 1.5px var(--color-primary);
+}
+.public-media { position: relative; overflow: hidden; border-radius: var(--radius-xl); }
+
+.public-card { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.public-pricing-item { border: 0; border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.public-pricing-item__value { font-family: var(--font-heading); font-size: var(--font-size-2xl); color: var(--color-action); }
+
+@media (max-width: 1024px) {
+  .public-hero--split h1 { font-size: 3.625rem; }
+  .public-process--numerals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .public-hero--split .public-hero__grid { grid-template-columns: minmax(0, 1fr); }
+  .public-hero--split .public-media { order: -1; }
+  .public-hero--split h1 { font-size: 2.625rem; }
+  .public-process--numerals { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- PortalShell.css ---------- */
+@media (max-width: 1024px) { :root { --sidebar-width: var(--sidebar-rail-width); } }
+
+/* ------------------------------------------------------------------ */
+/* Reconciliation appendix — values read directly off the t29/t30      */
+/* reference (Plunge Care Repo Build.dc.html), not invented:           */
+/* media slot heights 440/360/420, cta band 72px step on ground.       */
+/* ------------------------------------------------------------------ */
+.public-media { background: var(--color-page); }
+.public-hero--split .public-media { height: 440px; }
+.public-media--scrim { height: 360px; border-radius: var(--radius-xl); }
+.public-media--pricing { height: 420px; }
+.public-hero__accent { color: var(--color-primary); }
+.public-section--scrim { padding: 40px; }
+.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 40px; }
+.public-section--scrim h2 { font-size: var(--font-size-3xl); line-height: 1.05; margin: 0; }
+.public-section--scrim p { color: rgb(255 255 255 / 90%); font-size: var(--font-size-lg); margin: 12px 0 0; }
+.public-cta--band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
+.public-cta--band h2 { font-size: var(--font-size-5xl); letter-spacing: -0.03em; line-height: 1.03; margin: 10px 0 0; }
+.public-cta--band > div > p:last-child { font-size: var(--font-size-lede); color: var(--color-text-muted); max-width: 56ch; margin: 14px 0 0; }
+@media (max-width: 768px) {
+  .public-cta--band { grid-template-columns: minmax(0, 1fr); }
+  .public-cta--band h2 { font-size: 2.375rem; }
+}
+
+/* The nav's grid moves onto __inner so the wrapper carries the measure and
+   the original three-column layout is preserved (reconciliation, not a new
+   pattern: same tracks the component always had). */
+.public-nav { display: block; }
+
+.public-nav__inner {
+  align-items: center;
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: auto 1fr auto;
+}
