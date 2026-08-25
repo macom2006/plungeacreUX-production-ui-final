@@ -30,6 +30,21 @@ a:hover { color: var(--color-action-hover); }
 .form-field__label { font-size: var(--app-size-body); }
 .form-field__description, .form-field__message, .form-field__count { font-size: var(--app-size-meta); }
 .choice__input { accent-color: var(--color-primary); }
+/* Reconciliation (t31): the canvas draws field labels as normal-case Inter
+   14/500 ink — the shipped baseline uppercased them at micro size. */
+.form-field__label, .choice__label, .switch-field__label { color: var(--color-text); font-size: var(--app-size-body); font-weight: var(--font-weight-medium); letter-spacing: normal; text-transform: none; }
+/* Reconciliation (t31/31m): alert icon becomes a filled tone circle with a
+   white glyph; the container drops its currentColor border; body copy stays
+   ink while the title carries the tone. */
+.alert { border: 0; padding: 1rem 1.125rem; }
+.alert p { color: var(--color-text); }
+.alert h3 { font-size: var(--app-size-card); }
+.alert__content { gap: 0.25rem; }
+.alert__icon { border: 0; color: var(--color-text-inverse); font-size: 0.8125rem; height: 24px; width: 24px; }
+.alert--info .alert__icon { background: var(--color-info); }
+.alert--success .alert__icon { background: var(--color-success); }
+.alert--warning .alert__icon { background: var(--color-warning); }
+.alert--danger .alert__icon { background: var(--color-danger); }
 .switch-field__control { width: 52px; height: 30px; padding: 3px; }
 .switch-field__control span { width: 24px; height: 24px; }
 .switch-field__control[aria-checked="true"] span { transform: translateX(22px); }
@@ -38,11 +53,19 @@ a:hover { color: var(--color-action-hover); }
 .progress-steps__marker { width: 24px; height: 24px; font-size: var(--app-size-micro); background: var(--color-surface); border: 2px solid var(--color-border-strong); }
 .progress-steps__item--completed .progress-steps__marker { background: var(--color-primary); border-color: var(--color-primary); color: var(--color-text-inverse); }
 .progress-steps__item--current .progress-steps__marker { background: var(--color-surface); border-color: var(--color-primary); color: var(--color-primary); }
-.progress-steps__item--current { background: var(--color-surface); border: 1px solid var(--color-primary); border-radius: var(--radius-lg); padding: 0.5rem 0.875rem; min-height: 44px; }
+/* Reconciliation (t31): every step item carries the chip metrics — the
+   upcoming/completed items sit on a transparent border so the current chip
+   doesn't shift the row. */
+.progress-steps__item { align-items: center; border: 1px solid transparent; border-radius: var(--radius-lg); min-height: 44px; padding: 0.5rem 0.875rem; }
+.progress-steps__item--current { background: var(--color-surface); border-color: var(--color-primary); }
 .progress-steps__label { font-size: var(--app-size-body); }
 
 /* ---------- StatusBadge.css: tone pairs from the lock ---------- */
-.status-badge { font-size: var(--app-size-body); }
+/* Reconciliation (t31/31m): the mapping table's "Today" column records the
+   badge as min-height 32 with a 1px currentColor border and the canvas
+   paints it that way; the shipped baseline was 26px and borderless. The
+   reference wins on appearance. */
+.status-badge { border: 1px solid currentColor; font-size: var(--app-size-body); height: auto; min-height: 32px; padding: 4px 12px; }
 .status-badge--information { background: var(--color-info-soft); color: var(--color-info); }
 .status-badge--success     { background: var(--color-success-soft); color: var(--color-success); }
 .status-badge--warning     { background: var(--color-warning-soft); color: var(--color-warning); }
@@ -116,6 +139,12 @@ a:hover { color: var(--color-action-hover); }
 .onboarding-nav__brand { display: flex; align-items: center; gap: 0.625rem; min-height: 44px; text-decoration: none; color: var(--color-text); }
 .onboarding-nav__wordmark { font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; letter-spacing: var(--tracking-tight); }
 .onboarding-nav__actions { display: flex; align-items: center; gap: 0.75rem; }
+/* Reconciliation (t31): the brand mark and the unclassed "Provider setup"
+   micro-label inside __actions, read off the rendered reference. */
+.onboarding-nav__mark { border-radius: 11px; display: block; height: 32px; width: 32px; }
+.onboarding-nav__wordmark { align-items: baseline; display: inline-flex; gap: 0.3125rem; }
+.onboarding-nav__wordmark span:last-child { color: var(--color-primary); }
+.onboarding-nav__actions > span:first-child { color: var(--color-text-muted); font-size: 0.6875rem; font-weight: var(--font-weight-semibold); letter-spacing: 0.12em; text-transform: uppercase; }
 @media (max-width: 560px) { .onboarding-nav__wordmark { font-size: 1.125rem; } }
 
 /* ---------- PortalShell.css ---------- */
