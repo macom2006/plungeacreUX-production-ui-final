@@ -69,7 +69,14 @@ describe("public routing and layout separation", () => {
 
     expect(screen.getByRole("heading", { level: 1, name: "Modern Telehealth Care, Made Simple." })).toBeVisible();
     expect(screen.queryByText("Shared Shell, Tokens, and Primitives")).not.toBeInTheDocument();
-    expect(container.textContent).not.toMatch(/\$\d/);
+    // DESIGN LOCK t29: the homepage displays the locked pricing model's
+    // figures ($65 flat / $15 platform / $14.99 follow-up). Any other dollar
+    // amount on the page is still a violation — nothing is computed client-side.
+    const dollarAmounts = container.textContent?.match(/\$\d+(?:\.\d{2})?/g) ?? [];
+    const lockedAmounts = new Set(["$65", "$15", "$14.99"]);
+    for (const amount of dollarAmounts) {
+      expect(lockedAmounts.has(amount), `${amount} must be a locked pricing-model figure`).toBe(true);
+    }
   });
 
   it("keeps development preview routes accessible but out of public navigation", () => {

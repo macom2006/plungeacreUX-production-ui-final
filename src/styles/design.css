@@ -118,7 +118,7 @@ a:hover { color: var(--color-action-hover); }
 .public-media--pricing { height: 420px; }
 .public-hero__accent { color: var(--color-primary); }
 .public-section--scrim { padding: 40px; }
-.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 40px; }
+.public-section--scrim .public-container { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; }
 .public-section--scrim h2 { font-size: var(--font-size-3xl); line-height: 1.05; margin: 0; }
 .public-section--scrim p { color: rgb(255 255 255 / 90%); font-size: var(--font-size-lg); margin: 12px 0 0; }
 .public-cta--band { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem; align-items: center; }
@@ -139,4 +139,97 @@ a:hover { color: var(--color-action-hover); }
   display: grid;
   gap: var(--space-5);
   grid-template-columns: auto 1fr auto;
+}
+
+/* Values read off the rendered t29 reference (not invented): eyebrow micro
+   treatment, section rhythm, media-slot look, hero proof figures. */
+.public-eyebrow {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+.public-section { background: var(--color-page); padding-block: 72px; }
+.public-section--surface { background: var(--color-surface); }
+.public-hero { background: var(--color-surface); padding-block: 64px; }
+.public-section--scrim,
+.public-section--band { padding-block: 0; }
+.public-section--band { padding-block: 64px; }
+
+.public-media {
+  align-items: center;
+  border: 1.5px dashed var(--color-border-strong);
+  color: var(--color-text-muted);
+  display: flex;
+  justify-content: center;
+}
+
+.public-media__caption {
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  max-width: 32ch;
+  padding: 16px;
+  text-align: center;
+}
+
+.public-hero__figures {
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-top: 36px;
+  padding-top: 20px;
+}
+
+.public-hero__figures > span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.public-hero__figures strong {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-semibold);
+}
+
+.public-hero__figures > span > span {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+}
+
+/* Keep the scrim and band grounds after the default-section rule above. */
+.public-section--scrim { background: var(--color-scrim); }
+.public-section--band { background: var(--color-band); }
+
+/* The lock's page gutter (public 40/28/20) lives on the section; the
+   container is the pure 1280 measure, as the reference builds it. */
+.public-hero,
+.public-section {
+  padding-inline: 40px;
+}
+
+.public-container {
+  padding-inline: 0;
+}
+
+@media (max-width: 1024px) {
+  .public-hero,
+  .public-section {
+    padding-inline: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .public-hero,
+  .public-section {
+    padding-inline: 20px;
+  }
 }

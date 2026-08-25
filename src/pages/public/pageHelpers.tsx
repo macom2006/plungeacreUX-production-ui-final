@@ -11,6 +11,8 @@ interface PublicPageShellProps {
 interface PageHeroProps {
   actions?: ReactNode;
   eyebrow: string;
+  /** t29: proof figures rendered on a divided rule beneath the actions. */
+  figures?: ReactNode;
   lede: string;
   title: ReactNode;
   /** DESIGN LOCK: adds public-hero--split (asymmetric two-column hero). */
@@ -36,7 +38,7 @@ export function PublicPageShell({ children, pathname }: PublicPageShellProps) {
   );
 }
 
-export function PageHero({ actions, eyebrow, lede, title, variant, visual = "home", visualLabel }: PageHeroProps) {
+export function PageHero({ actions, eyebrow, figures, lede, title, variant, visual = "home", visualLabel }: PageHeroProps) {
   return (
     <section
       aria-labelledby="page-title"
@@ -48,6 +50,7 @@ export function PageHero({ actions, eyebrow, lede, title, variant, visual = "hom
           <h1 id="page-title">{title}</h1>
           <p>{lede}</p>
           {actions ? <div className="public-actions">{actions}</div> : null}
+          {figures ? <div className="public-hero__figures">{figures}</div> : null}
         </div>
         <HeroVisual
           label={visualLabel ?? "Illustration of Plunge Care provider review and clear next steps"}
@@ -75,6 +78,11 @@ interface HeroVisualProps {
 
 export function HeroVisual({ label }: HeroVisualProps) {
   // DESIGN LOCK / CODE-CHANGES: the CSS illustration card stack is replaced by
-  // an empty public-media slot until photography exists.
-  return <div className="public-media" role="img" aria-label={label} />;
+  // a public-media slot until photography exists; the slot names its subject
+  // visibly, as the reference renders.
+  return (
+    <div className="public-media" role="img" aria-label={label}>
+      <span className="public-media__caption">{label}</span>
+    </div>
+  );
 }

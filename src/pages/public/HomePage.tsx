@@ -42,8 +42,24 @@ export function HomePage() {
             <span className="public-hero__accent">Made Simple.</span>
           </>
         )}
+        figures={(
+          <>
+            <span>
+              <strong>$65</strong>
+              <span>Flat open-practice first visit</span>
+            </span>
+            <span>
+              <strong>No charge</strong>
+              <span>Until provider review</span>
+            </span>
+            <span>
+              <strong>Licensed</strong>
+              <span>Providers in your state</span>
+            </span>
+          </>
+        )}
         visual="home"
-        visualLabel="Illustration of online care requests, licensed provider review, and clear next steps"
+        visualLabel="Hero photo — patient starting a care request at home"
       />
 
       <section className="public-section" aria-labelledby="positioning-title">
@@ -93,7 +109,9 @@ export function HomePage() {
           the two strings are NEW (no publicContent source) and are flagged in
           the summary for a ruling. */}
       <section aria-label="Provider review assurance" className="public-section public-section--scrim">
-        <div aria-hidden="true" className="public-media public-media--scrim" />
+        <div aria-hidden="true" className="public-media public-media--scrim">
+          <span className="public-media__caption">Full-bleed photo — clinician reviewing a request</span>
+        </div>
         <div className="public-container">
           <div>
             <h2>Reviewed by a Licensed Provider in Your State</h2>
@@ -102,7 +120,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="public-section" aria-labelledby="process-title">
+      <section className="public-section public-section--surface" aria-labelledby="process-title">
         <div className="public-container">
           <SectionHeader
             eyebrow="How It Works"
@@ -161,7 +179,9 @@ export function HomePage() {
             <h3 id="lab-note-title">Laboratory Safeguard</h3>
             <p>No charge until provider review.</p>
           </div>
-          <div aria-hidden="true" className="public-media public-media--pricing" />
+          <div aria-hidden="true" className="public-media public-media--pricing">
+            <span className="public-media__caption">Paired photo — patient reviewing costs before payment</span>
+          </div>
         </div>
       </section>
 
