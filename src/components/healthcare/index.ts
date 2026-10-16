@@ -1,3 +1,5 @@
+export { AiTeammateCard } from "./AiTeammateCard";
+export type { AiTeammateCardProps } from "./AiTeammateCard";
 export { BillingSummary } from "./BillingSummary";
 export type { BillingLineItem, BillingSummaryProps } from "./BillingSummary";
 export { CareRequestCard } from "./CareRequestCard";

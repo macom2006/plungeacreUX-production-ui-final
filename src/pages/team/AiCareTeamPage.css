@@ -1,0 +1,75 @@
+.ai-team {
+  display: grid;
+  gap: var(--space-6);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ai-team__intro h2 {
+  color: var(--color-brand-navy);
+  font-family: var(--font-heading);
+  font-weight: var(--font-weight-semibold);
+  margin: 0 0 var(--space-2);
+}
+
+.ai-team__intro p {
+  color: var(--color-text-muted);
+  margin: 0;
+  max-width: 44rem;
+}
+
+.ai-team__layout {
+  align-items: start;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+
+.ai-team__roster {
+  min-width: 0;
+}
+
+.ai-team__list {
+  display: grid;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+.ai-team__summary {
+  display: grid;
+  gap: var(--space-4);
+  position: sticky;
+  top: var(--space-6);
+}
+
+.ai-team__summary .card__title {
+  margin: 0;
+}
+
+.ai-team__count,
+.ai-team__chosen {
+  margin: 0;
+}
+
+.ai-team__chosen {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+
+@media (max-width: 1023px) {
+  .ai-team__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ai-team__summary {
+    background: var(--color-surface);
+    bottom: 0;
+    order: 2;
+    position: sticky;
+    top: auto;
+    z-index: 2;
+  }
+}

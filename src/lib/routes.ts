@@ -1,6 +1,7 @@
 export type MarketingRoutePath = "/" | "/services" | "/for-providers" | "/pricing" | "/faq";
 export type TemporaryRoutePath = "/sign-in" | "/start-care";
 export type PublicRoutePath = MarketingRoutePath | TemporaryRoutePath;
+export type StaffRoutePath = "/ai-team";
 export type DevelopmentRoutePath = "/foundation" | "/foundation/components" | "/foundation/portal";
 export type PatientRoutePath =
   | "/patient"
@@ -10,7 +11,7 @@ export type PatientRoutePath =
   | "/patient/billing"
   | "/patient/settings";
 export type PatientDetailRoutePath = `/patient/care-requests/${string}`;
-export type RoutePath = PublicRoutePath | DevelopmentRoutePath | PatientRoutePath | PatientDetailRoutePath;
+export type RoutePath = PublicRoutePath | StaffRoutePath | DevelopmentRoutePath | PatientRoutePath | PatientDetailRoutePath;
 
 export interface NavItem {
   href: MarketingRoutePath;
@@ -46,6 +47,10 @@ export const developmentRoutes = {
   foundationComponents: "/foundation/components",
   foundationPortal: "/foundation/portal",
 } as const satisfies Record<string, DevelopmentRoutePath>;
+
+export const staffRoutes = {
+  aiTeam: "/ai-team",
+} as const satisfies Record<string, StaffRoutePath>;
 
 export const temporaryRoutes = {
   signIn: "/sign-in",
@@ -114,7 +119,12 @@ export const footerGroups: FooterGroup[] = [
   },
 ];
 
-export const routeMetadata: Record<PublicRoutePath | DevelopmentRoutePath | "notFound", RouteMetadata> = {
+export const routeMetadata: Record<PublicRoutePath | StaffRoutePath | DevelopmentRoutePath | "notFound", RouteMetadata> = {
+  "/ai-team": {
+    description: "Staff view for choosing administrative AI teammates for Plunge Care.",
+    robots: "noindex, nofollow",
+    title: "AI Care Team | Plunge Care",
+  },
   "/": {
     description:
       "Start online care with Plunge Care through licensed provider review, clear next steps, and transparent payment timing.",
